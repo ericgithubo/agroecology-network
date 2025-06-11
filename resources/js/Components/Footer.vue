@@ -1,0 +1,273 @@
+<script setup>
+import { ref } from "vue";
+
+const isDarkMode = ref(false);
+</script>
+
+<template>
+    <footer
+        class="footer-custom text-light"
+        :class="{ 'dark-theme': isDarkMode }"
+    >
+        <div class="container">
+            <div class="row text-md-start text-center">
+                <div class="col-md-4 mb-4">
+                    <img
+                        src="/public/assets/images/ran2.jpg"
+                        alt="Logo"
+                        class="footer-logo"
+                    />
+                    <h6 class="text-uppercase">Rural Agroecological Network</h6>
+                    <p>"Building Rural Resiliance"</p>
+                    <h5>Follow us</h5>
+                    <div class="social-icons d-flex mt-3">
+                        <a href="https://facebook.com/codetoinnovateafrica"
+                            ><i class="fab fa-facebook-f"></i
+                        ></a>
+                        <a href="https://twitter.com/codetoinnovate"
+                            ><i class="fab fa-twitter"></i
+                        ></a>
+                        <a href="https://linkedin.com/company/codetoinnovate"
+                            ><i class="fab fa-linkedin-in"></i
+                        ></a>
+
+                        <a href="https://instagram.com/codetoinnovate"
+                            ><i class="fab fa-instagram"></i
+                        ></a>
+                    </div>
+                </div>
+
+                <div class="col-md-2 mb-4">
+                    <h6>Quick Links</h6>
+                    <p><a href="#">Home</a></p>
+                    <p><a href="#">Resources</a></p>
+                    <p><a href="#">Gallery</a></p>
+                    <p><a href="#">Blogs/News</a></p>
+                    <p><a href="#">Our-Team</a></p>
+                    <p><a href="#">Contact-us</a></p>
+                </div>
+
+                <div class="col-md-3 mb-4">
+                    <h6>Top Programs</h6>
+                    <p><a href="#">Biodiversity Conservation</a></p>
+                    <p><a href="#">Communit Empowerment</a></p>
+                    <p><a href="#">Our mission and vision</a></p>
+                </div>
+
+                <div class="col-md-3 mb-4">
+                    <h6>Contact</h6>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>Kotido</p>
+                    <p>
+                        <i class="fas fa-envelope me-2"></i
+                        >info@ruralagroecologicalnetwork.org
+                    </p>
+                    <p><i class="fas fa-phone me-2"></i>+256 790-701-562</p>
+                    <div class="button-group">
+                        <a href="#" id="one" class="download-btn"
+                            >Partner with us</a
+                        >
+                        <a href="#" id="two" class="story-btn"
+                            >Donate to support</a
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom text-center mt-4">
+                <p class="mb-0">
+                    &copy; 2025 Rural Agroecological Network. All Rights
+                    Reserved. <br />Developed by
+                    <a
+                        href="https://www.cotiafrica.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >CodeToInnovate Africa</a
+                    >
+                </p>
+            </div>
+        </div>
+    </footer>
+</template>
+
+<style scoped>
+.footer-custom {
+    background-color: #1a321a;
+    color: #eee;
+    padding-top: 60px;
+    padding-bottom: 30px;
+}
+
+body.dark-theme-body .footer-custom {
+    background-color: #222;
+
+    border-top: 1px solid #235620;
+}
+
+.footer-custom h6 {
+    color: #fff;
+    font-weight: 600;
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.footer-custom h6::after {
+    content: "";
+    width: 40px;
+    height: 2px;
+    background: white;
+    display: block;
+    margin-top: 8px;
+}
+
+body.dark-theme-body .footer-custom h6::after {
+    content: "";
+    width: 40px;
+    height: 2px;
+    background: #235620;
+    display: block;
+    margin-top: 8px;
+}
+
+.footer-custom a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-custom a:hover {
+    color: #0d6efd;
+}
+
+.footer-logo {
+    max-width: 70px;
+    margin-bottom: 15px;
+    border-radius: 50px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 1.2rem;
+    margin-right: 15px;
+    transition: color 0.3s ease;
+}
+
+body.dark-theme-body .social-icons a {
+    color: white;
+}
+
+.social-icons a:hover {
+    color: #0d6efd;
+}
+
+body.dark-theme-body .social-icons a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid white;
+    margin-top: 30px;
+    padding-top: 15px;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 576px) {
+    .footer-custom {
+        text-align: center;
+    }
+
+    .footer-logo {
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 15px;
+    }
+
+    .social-icons {
+        justify-content: center !important;
+    }
+
+    .footer-custom h6::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.button-group a {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-align: center;
+}
+
+#one {
+    color: white;
+}
+
+#one:hover {
+    color: #235620;
+    font-weight: bold;
+}
+
+.download-btn {
+    border: 2px solid white;
+    color: black;
+}
+
+body.dark-theme-body .download-btn {
+    border: 2px solid #235620;
+}
+
+.download-btn:hover {
+    background-color: white;
+    color: red;
+    transform: translateY(-2px);
+}
+
+#two {
+    color: #235620;
+}
+
+.story-btn {
+    background-color: white;
+    color: #fff;
+}
+
+body.dark-theme-body .story-btn {
+    background-color: #235620;
+    color: white;
+}
+
+body.dark-theme-body #two {
+    color: white;
+}
+
+.story-btn:hover {
+    background-color: white;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .button-group {
+        padding: 0.5rem;
+    }
+
+    .button-group a {
+        font-size: 1em;
+        padding: 12px 24px;
+    }
+}
+</style>
