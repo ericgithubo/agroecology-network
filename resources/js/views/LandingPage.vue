@@ -1,8 +1,9 @@
 <script>
 import Landing from "../Components/Landing.vue";
-import About from "../Components/About.vue";
+import AreaOfFocus from "../Components/AreaOfFocus.vue";
+
 import Mission from "../Components/Mission.vue";
-import Services from "../Components/Services.vue";
+
 import Faq from "../Components/Faq.vue";
 import Core from "../Components/Core.vue";
 import Partner from "./Partner.vue";
@@ -10,9 +11,9 @@ import Partner from "./Partner.vue";
 export default {
     components: {
         Landing,
-        About,
+     AreaOfFocus,
         Mission,
-        Services,
+       
         Faq,
         Core,
         Partner,
@@ -23,9 +24,9 @@ export default {
 <template>
     <div>
         <Landing />
-        <About />
+      
         <Mission />
-        <Services />
+        <AreaOfFocus/>
         <Faq />
         <Core />
         <Partner/>

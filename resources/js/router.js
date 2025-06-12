@@ -6,6 +6,8 @@ import OurTeam from "./views/OurTeam.vue";
 import Blogs from "./views/Blogs.vue";
 import Resources from "./views/Resources.vue";
 
+import About from "./views/About.vue";
+
 
 import NotFound from "./views/NotFound.vue";
 
@@ -16,7 +18,8 @@ const routes = [
  { path: "/team", name:"OurTeam", component: OurTeam},
 { path: "/blogs", name: "Blogs", component: Blogs },
  { path: "/resources", name:"Resources", component: Resources},
-{ path: "/ok", name: "Ok", component: Ok},
+  { path: "/ok", name: "Ok", component: Ok },
+ { path: "/About-us" ,name: "About", component: About},
 
 
   {

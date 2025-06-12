@@ -21,17 +21,17 @@ const isDarkMode = ref(false);
                     <p>"Building Rural Resiliance"</p>
                     <h5>Follow us</h5>
                     <div class="social-icons d-flex mt-3">
-                        <a href="https://facebook.com/codetoinnovateafrica"
+                        <a href="https://www.facebook.com/share/1AXvp1sHM1/"
                             ><i class="fab fa-facebook-f"></i
                         ></a>
-                        <a href="https://twitter.com/codetoinnovate"
-                            ><i class="fab fa-twitter"></i
+                        <a href="https://www.youtube.com/@RuralAgroecologyNetwork"
+                            ><i class="fab fa-youtube"></i
                         ></a>
-                        <a href="https://linkedin.com/company/codetoinnovate"
+                        <a href="https://www.linkedin.com/company/rural-agroecology-network/"
                             ><i class="fab fa-linkedin-in"></i
                         ></a>
 
-                        <a href="https://instagram.com/codetoinnovate"
+                        <a href="https://www.instagram.com/rural.agroecology.network?igsh=YzljYTk1ODg3Zg=="
                             ><i class="fab fa-instagram"></i
                         ></a>
                     </div>
@@ -56,12 +56,12 @@ const isDarkMode = ref(false);
 
                 <div class="col-md-3 mb-4">
                     <h6>Contact</h6>
-                    <p><i class="fas fa-map-marker-alt me-2"></i>Kotido</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>Kawang Village, Alerek Sub County, P.0 Box 870168, Kotido, Uganda</p>
                     <p>
                         <i class="fas fa-envelope me-2"></i
-                        >info@ruralagroecologicalnetwork.org
+                        >info@ruralagronet.org
                     </p>
-                    <p><i class="fas fa-phone me-2"></i>+256 790-701-562</p>
+                    <p><i class="fas fa-phone me-2"></i>+256790901562</p>
                     <div class="button-group">
                         <a href="#" id="one" class="download-btn"
                             >Partner with us</a

@@ -114,24 +114,33 @@ export default {
 
             <div class="info-section">
                 <h2>Get in Touch</h2>
-                <p><strong>Address:</strong> Head Office: Kotido</p>
-                <p><strong>Phone:</strong> +256-790-701-562</p>
                 <p>
-                    <strong>Email:</strong> inforuralagroecologicalnetwork.org
+                    <strong>Address:</strong> Head Office: Kawang Village,
+                    Alerek Sub County, P.0 Box 870168, Kotido, Uganda
                 </p>
+                <p><strong>Phone:</strong> +256790901562</p>
+                <p><strong>Email:</strong> info@ruralagronet.org</p>
 
                 <h2>Follow Us</h2>
                 <div class="socials">
-                    <a href="#" target="_blank"
+                    <a
+                        href="https://www.facebook.com/share/1AXvp1sHM1/"
+                        target="_blank"
                         ><i class="fab fa-facebook-f"></i
                     ></a>
-                    <a href="#" target="_blank"
-                        ><i class="fab fa-twitter"></i
+                    <a
+                        href="https://www.youtube.com/@RuralAgroecologyNetwork"
+                        target="_blank"
+                        ><i class="fab fa-youtube"></i
                     ></a>
-                    <a href="#" target="_blank"
+                    <a
+                        href="https://www.linkedin.com/company/rural-agroecology-network/"
+                        target="_blank"
                         ><i class="fab fa-linkedin-in"></i
                     ></a>
-                    <a href="#" target="_blank"
+                    <a
+                        href="https://www.instagram.com/rural.agroecology.network?igsh=YzljYTk1ODg3Zg=="
+                        target="_blank"
                         ><i class="fab fa-instagram"></i
                     ></a>
                 </div>

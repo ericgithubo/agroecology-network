@@ -1,39 +1,67 @@
-<script setup>
-import { ref, onMounted } from "vue";
+<script>
 import AOS from "aos";
 import "aos/dist/aos.css";
 
-const aosAnimation = ref("fade-right");
-const isDarkMode = ref(false);
+import Services from "../Components/Services.vue";
+import HowWeWork from "../Components/HowWeWork.vue";
+import Where from "../Components/Where.vue";
 
-onMounted(() => {
-    AOS.init({
-        duration: 1000,
-        once: true,
-    });
+export default {
+    name: "About",
+    components: {
+        Services,
+                                                                                                        HowWeWork,
+        Where,
+    }, 
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                aosAnimation.value =
-                    entry.boundingClientRect.left > 0
-                        ? "fade-right"
-                        : "fade-left";
-                entry.target.setAttribute("data-aos", aosAnimation.value);
-                AOS.refresh();
-                observer.unobserve(entry.target);
-            }
+    data() {
+        return {
+            aosAnimation: "fade-right",
+            isDarkMode: false,
+        };
+    },
+    mounted() {
+        AOS.init({
+            duration: 1000,
+            once: true,
         });
-    });
 
-    const section = document.querySelector(".christ-care-section");
-    if (section) {
-        observer.observe(section);
-    }
-});
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    this.aosAnimation =
+                        entry.boundingClientRect.left > 0
+                            ? "fade-right"
+                            : "fade-left";
+                    entry.target.setAttribute("data-aos", this.aosAnimation);
+                    AOS.refresh();
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+
+        const section = document.querySelector(".christ-care-section");
+        if (section) {
+            observer.observe(section);
+        }
+    },
+};
 </script>
-
 <template>
+    <section
+        :class="{ 'dark-theme-events': isDarkMode }"
+        style="background-image: url('/assets/images/koti.png')"
+        class="landing-section"
+    >
+        <div class="overlay"></div>
+        <div class="landing-content">
+            <h1>About-Us</h1>
+            <!-- <p style="font-weight: bold; color: red">
+                    "Leave No One Behind"
+                </p>-->
+        </div>
+    </section>
+
     <section class="christ-care-section" :data-aos="aosAnimation">
         <div class="ccc-text">
             <h2>Rural Agroecology Network</h2>
@@ -152,6 +180,12 @@ onMounted(() => {
             </div>
         </div>
     </div>
+     <Where/>
+
+    <kk />
+    <Services />
+        <HowWeWork />
+   
 </template>
 
 <style scoped>
@@ -269,6 +303,62 @@ body.dark-theme-body .btn-ccc:hover {
 
     .ccc-image {
         max-height: 250px;
+    }
+}
+
+.landing-section {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    height: 25vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    margin-top: 80px;
+
+    animation: fadeIn 1.5s ease-in;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1;
+}
+
+.landing-content {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    padding-top: 10px;
+    text-align: center;
+}
+
+.landing-content h1 {
+    font-size: 40px;
+    font-weight: bold;
+    animation: slideDown 1s ease;
+}
+
+.tagline {
+    font-weight: bold;
+    font-size: 20px;
+    color: red;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 </style>

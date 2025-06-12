@@ -84,19 +84,27 @@ export default {
                     >Home</router-link
                 >
 
+                   <router-link
+                    to="/About-us"
+                    class="ojede"
+                    :class="{ 'dark-theme-link': isDarkMode }"
+                    @click.native="closeMenu"
+                    >About-us</router-link
+                >
+
                 <router-link
                     to="/resources"
                     class="ojede"
                     :class="{ 'dark-theme-link': isDarkMode }"
                     @click.native="closeMenu"
-                    >Resources</router-link
+                    >Our-team</router-link
                 >
               
                 <router-link
                     to="/blogs"
                     :class="{ 'dark-theme-link': isDarkMode }"
                     @click.native="closeMenu"
-                    >Blogs</router-link
+                    >Gallery</router-link
                 >
 
                 <div class="custom-dropdown">
@@ -105,7 +113,7 @@ export default {
                         :class="{ 'dark-theme-link': isDarkMode }"
                         @click="toggleDropdown"
                     >
-                        Our-Team
+                        Discover
                         <i class="bx bx-chevron-down"></i>
                     </div>
                     <div
@@ -120,14 +128,14 @@ export default {
                             class="dropdown-item"
                             :class="{ 'dark-theme-link': isDarkMode }"
                             @click.native="closeDropdown"
-                            >Meet the Team</router-link
+                            >Blogs/News</router-link
                         >
                         <router-link
                             to="/gallery"
                             class="dropdown-item"
                             :class="{ 'dark-theme-link': isDarkMode }"
                             @click.native="closeDropdown"
-                            >Gallery</router-link
+                            >Resources/Library</router-link
                         >
                     </div>
                 </div>

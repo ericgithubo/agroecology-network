@@ -1,60 +1,248 @@
 <template>
-    <div class="under-construction" :class="{ 'dark-theme': isDarkMode }">
-        <h1 class="title">Blog Resource page Under Development....</h1>
-        <p class="subtitle">
-            We're working hard to bring you new content. Stay tuned!
-        </p>
-    </div>
+    <section
+        :class="{ 'dark-theme-events': isDarkMode }"
+        style="background-image: url('/assets/images/koti.png')"
+        class="landing-section"
+    >
+        <div class="overlay"></div>
+        <div class="landing-content">
+            <h1>Our Team Section</h1>
+            <!-- <p style="font-weight: bold; color: red">
+                    "Leave No One Behind"
+                </p>-->
+        </div>
+    </section>
+
+    <section class="team-section">
+        <h2>Meet Our Team</h2>
+        <p>Dedicated professionals working together to achieve excellence.</p>
+
+        <div class="team-cards">
+            <div
+                class="team-card"
+                v-for="member in teamMembers"
+                :key="member.id"
+                data-aos="fade-up"
+                :data-aos-delay="member.aosDelay"
+            >
+                <img :src="member.image" :alt="member.name" />
+                <h3>{{ member.name }}</h3>
+                <p>{{ member.title }}</p>
+                <div class="social-icons">
+                    <a
+                        v-if="member.social.linkedin"
+                        :href="member.social.linkedin"
+                        ><i class="fab fa-linkedin-in"></i
+                    ></a>
+                    <a
+                        v-if="member.social.twitter"
+                        :href="member.social.twitter"
+                        ><i class="fab fa-twitter"></i
+                    ></a>
+                    <a
+                        v-if="member.social.facebook"
+                        :href="member.social.facebook"
+                        ><i class="fab fa-facebook-f"></i
+                    ></a>
+                    <a v-if="member.social.github" :href="member.social.github"
+                        ><i class="fab fa-github"></i
+                    ></a>
+                </div>
+                <button class="view-profile-btn" @click="openModal(member)">
+                    View Profile
+                </button>
+            </div>
+        </div>
+
+        <div v-if="isModalOpen" class="modal" @click.self="closeModal">
+            <div class="modal-content">
+                <span class="close" @click="closeModal">&times;</span>
+                <h2>{{ selectedMember.name }}</h2>
+                <p>{{ selectedMember.bio }}</p>
+            </div>
+        </div>
+    </section>
 </template>
 
-<script>
-export default {
-    name: "UnderConstruction",
-    props: {
-        isDarkMode: {
-            type: Boolean,
-            default: false,
-        },
+<script setup>
+import { ref, onMounted } from "vue";
+import AOS from "aos";
+import "aos/dist/aos.css";
+
+const teamMembers = ref([
+    {
+         id: 1,
+  name: "OGWANG Robert Rapsy",
+  title: "Co-Founder and Programme Advisor",
+  image: "/assets/images/landing.jpg",
+  bio: `Robert is a dynamic Public Health Nutritionist, Researcher, and Project Manager with a strong
+passion for sustainable development. He holds a Bachelor of Science in Human Nutrition and a
+Postgraduate Diploma in Project Planning and Management from Makerere University and
+Uganda Management Institute, respectively. With over six years of frontline experience leading
+food security and livelihoods initiatives across humanitarian and development contexts, Robert
+has impacted the lives of more than 60,000 vulnerable individuals in Northeastern and
+Northwestern Uganda.
+
+He brings a wealth of practical expertise to food security and nutrition programming, combining
+technical knowledge with a community-centered approach.
+
+Robert is a committed educator, advocate, and practitioner of Nutrition for Indigenous Peoples,
+Agroecology, and Regenerative Agriculture. He firmly believes in the urgency of transforming
+food systems to create more equitable, resilient, and sustainable futures.
+
+Beyond his professional work, Robert enjoys nature walks, reflecting his deep connection to the
+environment he so passionately works to protect.
+
+Thank you, Robert, for your incredible dedication to advancing food systems transformation —
+we are truly honored to have you on our team!`,
+  social: {
+    linkedin: "#",
+    twitter: "#",
+    facebook: "#"
+  },
+  aosDelay: 0
     },
+    {
+        id: 2,
+        name: "Babra Adaima Akello",
+        title: "Our Co-Founder and Climate Change and Resilience Advisor",
+        image: "/assets/images/landing.jpg",
+          bio: `Meet Babra Adiama Akello — Our Co-Founder and Climate Change and Resilience Advisor at
+the Rural Agroecology Network!
+Babra is a passionate advocate for transforming climate-smart agriculture and food systems
+across Africa. With a Master’s in Climate Change, Agriculture, and Food Security from the
+University of Galway, she brings a wealth of regional experience from East and Southern Africa.
+Her work spans NGOs, research institutions, and multilateral partnerships—focusing on
+sustainable livestock systems, gender equity, stakeholder engagement, and climate risk
+management.
+At Rural Agroecology Network, Babra is helping shape inclusive, farmer-centered solutions
+rooted in agroecology, indigenous knowledge, and innovation. Her commitment to systems
+thinking and evidence-based advocacy drives our mission to build resilient, just, and sustainable
+food systems—especially for women and youth on the frontlines of climate change.
+We are proud to have Babra’s leadership and vision guiding our work.`,
+        social: {
+            linkedin: "#",
+            twitter: "#",
+            facebook: "#",
+        },
+        aosDelay: 100,
+    },
+    {
+        id: 3,
+        name: "Jaspher Ekwire",
+        title: "Our Co-founder and Food Systems Technical Advisor",
+        image: "/assets/images/landing.jpg",
+        bio: `Meet Jaspher Ekwire - Our Co-founder and Food Systems Technical Advisor
+Jaspher Ekwire is a dynamic and detail-oriented Food Science professional with a strong
+foundation in food systems, quality assurance, and agro-industrial value chains. He holds a
+Bachelor of Science in Food Science and Technology from Makerere University, and currently
+pursuing a postgraduate diploma in monitoring and evaluation at Uganda Management Institute.
+With practical experience in quality systems and a deep understanding of food value chains,
+Jaspher brings a systems-thinking approach to food security, safety, and resilience. He is
+particularly passionate about strengthening linkages between smallholder producers, processors,
+and policy frameworks to ensure equitable and sustainable food systems.
+As he transitions into a Food Systems Technical Advisor role, Jaspher aims to leverage his
+technical background and industry experience to support evidence-based decision-making,
+capacity building, and innovation across Rural Agroecology Network’s agri-food sector.`,
+        social: {
+            linkedin: "#",
+            twitter: "#",
+            facebook: "#",
+        },
+        aosDelay: 200,
+    },
+    {
+        id: 4,
+        name: "Michael Lemu",
+        title: "Our Agroecology and Regenerative Agriculture Master Trainer",
+        image: "/assets/images/landing.jpg",
+        bio: `We are excited to introduce Michael, who joins the Rural Agroecology Network as our
+Agroecology and Regenerative Agriculture Master Trainer.
+Michael holds a Bachelor of Science in Agriculture, majoring in Agronomy, from Makerere
+University. He brings deep passion and expertise in agronomy, with hands-on experience using
+the Resilience Design Regenerative Agriculture Toolkit to support effective extension service
+delivery.
+In his role, Michael works closely with Community-Based Facilitators through the Farmer Field
+School approach, promoting sustainable agricultural practices and natural resource management
+across Karamoja. His mission is to improve productivity and build community resilience by
+advancing agroecological methods that are adaptable to the region’s increasingly erratic climate.
+Michael is deeply committed to sharing his skills and knowledge with rural communities,
+aiming to empower farmers in Karamoja to thrive through sustainable, regenerative, and
+climate-smart farming practices for improved livelihoods.
+We’re thrilled to have Michael on the team!`,
+        social: {
+            linkedin: "#",
+            twitter: "#",
+            facebook: "#",
+        },
+        aosDelay: 300, // Delay for animation
+    },
+]);
+
+const isModalOpen = ref(false);
+const selectedMember = ref({});
+
+const openModal = (member) => {
+    selectedMember.value = member;
+    isModalOpen.value = true;
 };
+
+const closeModal = () => {
+    isModalOpen.value = false;
+    selectedMember.value = {};
+};
+
+onMounted(() => {
+    AOS.init({
+        duration: 1000,
+        once: true,
+    });
+});
 </script>
 
 <style scoped>
-.under-construction {
+.landing-section {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    height: 25vh;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 70vh;
-    padding: 2rem;
-    background: linear-gradient(to right, #f9f9f9, #eaf1f8);
-    color: #235620;
+    margin-bottom: 10px;
+    margin-top: 80px;
+
+    animation: fadeIn 1.5s ease-in;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1;
+}
+
+.landing-content {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    padding-top: 10px;
     text-align: center;
-    animation: fadeIn 1.5s ease-in-out;
 }
 
-body.dark-theme-body .under-construction {
-    background: linear-gradient(to right, #222, #222);
-    color: white;
+.landing-content h1 {
+    font-size: 40px;
+    font-weight: bold;
+    animation: slideDown 1s ease;
 }
 
-.title {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-}
-
-.subtitle {
-    font-size: 1.25rem;
-    max-width: 600px;
-}
-
-@media (max-width: 768px) {
-    .title {
-        font-size: 2rem;
-    }
-    .subtitle {
-        font-size: 1rem;
-    }
+.tagline {
+    font-weight: bold;
+    font-size: 20px;
+    color: red;
 }
 
 @keyframes fadeIn {
@@ -62,9 +250,176 @@ body.dark-theme-body .under-construction {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+body.dark-theme-body .main-content2 {
+    background-color: #222;
+    color: red;
+}
+
+.team-section {
+    margin-top: 303px;
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.team-section h2 {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 30px;
+    margin-bottom: 8px;
+    color: #235620;
+}
+
+body.dark-theme-body .team-section h2 {
+    color: white;
+}
+
+.team-section p {
+    font-size: 1.1em;
+    margin-bottom: 40px;
+    color: #555;
+}
+
+.team-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.team-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 250px;
+    padding: 20px;
+    transition: transform 0.3s;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+body.dark-theme-body .team-card {
+    background-color: #222;
+    border: 1px solid #235620;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+}
+
+.team-card img {
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    padding-left: 1px;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.team-card h3 {
+    margin: 10px 0 5px;
+    font-size: 1.2em;
+}
+
+.team-card p {
+    font-size: 0.9em;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.social-icons {
+    margin-bottom: 15px;
+}
+
+.social-icons a {
+    margin: 0 5px;
+    color: #235620;
+    text-decoration: none;
+    font-size: 1.2em;
+    transition: color 0.3s;
+}
+
+body.dark-theme-body .social-icons a {
+    color: white;
+}
+
+.social-icons a:hover {
+    color: #218838;
+}
+
+.view-profile-btn {
+    margin-top: auto;
+    padding: 8px 16px;
+    background-color: #235620;
+    font-weight: bold;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.view-profile-btn:hover {
+    border: 1px solid #235620;
+    background-color: white;
+    color: #235620;
+}
+
+.modal {
+    display: flex;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.close {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: #000;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .team-cards {
+        flex-direction: column;
+        align-items: center;
     }
 }
 </style>
