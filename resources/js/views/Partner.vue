@@ -15,7 +15,7 @@ onMounted(() => {
     <section class="volunteer-alt-section dark-theme" data-aos="slide-up">
         <div class="volunteer-img" data-aos="fade-right">
             <img
-                src="/public/assets/images/koti.png"
+                src="/public/assets/images/gard.jpeg"
                 alt="Volunteer Image"
                 class="rounded-lg shadow-lg"
             />

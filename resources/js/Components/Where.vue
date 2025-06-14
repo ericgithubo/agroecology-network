@@ -1,12 +1,10 @@
-<script setup>
-// No script logic needed
-</script>
+<script setup></script>
 
 <template>
     <section class="where-we-work-section" data-aos="fade-up">
         <div class="container">
             <div class="section-header" data-aos="zoom-in">
-                <h2 style="font-size: 30px;">Where We Work</h2>
+                <h2 style="font-size: 30px">Where We Work</h2>
             </div>
 
             <div class="content-grid">
@@ -104,7 +102,7 @@ body.dark-theme-body .text-box {
 }
 
 body.dark-theme-body .text-box h3 {
-    color: #90ee90;
+    color: #235620;
 }
 
 .text-box p {

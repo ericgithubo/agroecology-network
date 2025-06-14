@@ -41,8 +41,6 @@ export default {
 
 <template>
     <div>
-       
-
         <header class="header" :class="{ 'dark-theme-header': isDarkMode }">
             <a
                 class="navbar-brand logo"
@@ -52,10 +50,9 @@ export default {
                 <img
                     src="/public/assets/images/ran2.jpg"
                     alt="Logo"
-                    width="70"
-                    height="70"
+                    width="60"
+                    height="60"
                     class="logo"
-                    
                 />
                 <span class="logo-text"></span>
             </a>
@@ -84,12 +81,12 @@ export default {
                     >Home</router-link
                 >
 
-                   <router-link
+                <router-link
                     to="/About-us"
                     class="ojede"
                     :class="{ 'dark-theme-link': isDarkMode }"
                     @click.native="closeMenu"
-                    >About-us</router-link
+                    >About Us</router-link
                 >
 
                 <router-link
@@ -97,9 +94,9 @@ export default {
                     class="ojede"
                     :class="{ 'dark-theme-link': isDarkMode }"
                     @click.native="closeMenu"
-                    >Our-team</router-link
+                    >Our Team</router-link
                 >
-              
+
                 <router-link
                     to="/blogs"
                     :class="{ 'dark-theme-link': isDarkMode }"
@@ -146,16 +143,17 @@ export default {
                     @click.native="closeMenu"
                     >Contact Us</router-link
                 >
-              
+
                 <button
                     @click="toggleTheme"
                     class="theme-toggle"
                     :class="{ 'dark-theme-button': isDarkMode }"
                     @click.native="closeMenu"
                 >
-                  
-                     <i :class="isDarkMode ? 'bx bx-sun' : 'bx bx-moon'"></i>
-                    <span class="theme-label">{{ isDarkMode ? 'Light Mode' : 'Dark Mode' }}</span>
+                    <i :class="isDarkMode ? 'bx bx-sun' : 'bx bx-moon'"></i>
+                    <span class="theme-label">{{
+                        isDarkMode ? "Light Mode" : "Dark Mode"
+                    }}</span>
                 </button>
             </nav>
         </header>
@@ -163,8 +161,7 @@ export default {
 </template>
 
 <style>
-
-.logo{
+.logo {
     border-radius: 50px;
 }
 body {
@@ -180,8 +177,6 @@ body.dark-theme-body {
     color: #eee;
 }
 
-
-
 .scroll-banner.dark-theme-banner {
     background-color: #adceee;
     color: #003366;
@@ -190,8 +185,6 @@ body.dark-theme-body {
 body.dark-theme-body .scroll-content {
     color: #003366;
 }
-
-
 
 @keyframes continuousScroll {
     0% {
@@ -256,7 +249,7 @@ body.dark-theme-body .scroll-content {
     margin-left: -5px;
     font-size: inherit;
     font-weight: inherit;
-    color:black;
+    color: black;
     font-weight: bold;
 }
 
@@ -398,13 +391,11 @@ body.dark-theme-body .logo-text {
     transition: color 0.3s ease;
 }
 
-.theme-label{
+.theme-label {
     font-size: 18px;
     position: relative;
-    bottom:4px;
+    bottom: 4px;
     padding-right: 3px;
-  
-    
 }
 
 .theme-toggle.dark-theme-button {
@@ -417,8 +408,7 @@ body.dark-theme-body .logo-text {
         top: 100%;
         left: 0;
         width: 100%;
-
-        background-color: #dad8d8;
+        background-color: #ecfdf5;
         flex-direction: column;
         align-items: center;
         overflow: hidden;
@@ -434,7 +424,7 @@ body.dark-theme-body .logo-text {
     }
 
     .navbar.dark-theme-navbar {
-        background-color:#1e2620;
+        background-color: #1e2620;
     }
 
     .navbar a {
@@ -586,7 +576,7 @@ body.dark-theme-body .custom-dropdown-toggle {
 .custom-dropdown-menu .dropdown-item {
     padding: 12px 16px;
     display: block;
-    color:black;
+    color: black;
     text-decoration: none;
     transition: background-color 0.3s ease, color 0.3s ease;
 }

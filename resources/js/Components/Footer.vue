@@ -233,7 +233,7 @@ body.dark-theme-body .download-btn {
 
 .download-btn:hover {
     background-color: white;
-    color: red;
+    color: #235620;
     transform: translateY(-2px);
 }
 

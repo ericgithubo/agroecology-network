@@ -121,9 +121,7 @@ export default {
                         Food security & Livelihoods
                     </h3>
                     <p :class="{ 'dark-theme-service': isDarkMode }">
-                        We prioritize the production of crops that are
-                        supportive of the environment, while also providing key
-                        nutrients required
+                        We Prioritize the production of crops that are supportive to the environment, while providing key nutrients required for good health and livelihoods
                     </p>
                 </div>
                 <div
@@ -135,8 +133,7 @@ export default {
                         School Feeding Programme
                     </h3>
                     <p :class="{ 'dark-theme-service': isDarkMode }">
-                        At the moment, we are working with Alerek Primary School
-                        and Abim Secondary School in Abim district.
+                        At the moment, we are working with Alerek Primary School in Abim district, Providing Agroecology and Regenerative Agriculture Training for School Going children through the School's Agroecological Gardens
                     </p>
                 </div>
                 <!--
@@ -221,7 +218,7 @@ body.dark-theme-body .ercdv-services h1 {
     padding: 20px;
     text-align: left;
     transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-    height: 220px;
+    height: 250px;
     overflow: hidden;
     opacity: 0;
     transform: translateY(30px);

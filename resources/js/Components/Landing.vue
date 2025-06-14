@@ -6,7 +6,7 @@
                     Rural Agroecology<br />
                     Network
                 </h1>
-                <p>“Building Rural Resilience”.</p>
+                <p>“Building Rural Resilience”</p>
                 <div class="button-group">
                     <a href="#" class="download-btn">Donate to us</a>
                     <a href="#" class="story-btn">Watch Our Story</a>
@@ -14,7 +14,7 @@
             </div>
             <div class="image-sec" ref="imageSection">
                 <img
-                    src="/public/assets/images/landing.jpg"
+                    src="/public/assets/images/bush.jpg"
                     alt="Farmers Market"
                 />
             </div>

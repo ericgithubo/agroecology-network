@@ -15,6 +15,8 @@ export default {
                 { src: "/assets/images/bush.jpg", alt: "Gallery Image 8" },
                 { src: "/assets/images/sim.jpg", alt: "Gallery Image 9" },
                 { src: "/assets/images/shop.jpg", alt: "Gallery Image 10" },
+                  { src: "/assets/images/farm.jpeg", alt: "Gallery Image 9" },
+                { src: "/assets/images/com.jpeg", alt: "Gallery Image 10" },
             ],
             showPopup: false,
             shownOnce: false,
@@ -79,7 +81,7 @@ export default {
 
         <section
             :class="{ 'dark-theme-events': isDarkMode }"
-            style="background-image: url('/assets/images/koti.png')"
+            style="background-image: url('/assets/images/gard.jpeg')"
             class="landing-section"
         >
             <div class="overlay"></div>
@@ -163,12 +165,12 @@ export default {
 .tagline {
     font-weight: bold;
     font-size: 20px;
-    color: red;
+    
 }
 
 body.dark-theme-body .main-content2 {
     background-color: #222;
-    color: red;
+    
 }
 
 .gallery h2 {
@@ -177,7 +179,7 @@ body.dark-theme-body .main-content2 {
     margin-bottom: 30px;
     text-transform: uppercase;
     letter-spacing: 2px;
-    color: red;
+    
 }
 
 .gallery-item {
@@ -251,7 +253,7 @@ body.dark-theme-body .main-content2 {
     position: absolute;
     top: 10px;
     right: 10px;
-    background-color: red;
+    
     border: none;
     color: white;
     font-size: 20px;
@@ -268,7 +270,7 @@ body.dark-theme-body .main-content2 {
 }
 
 .close-btn:hover {
-    background-color: red;
+    background-color: white;
     transform: scale(1.1);
     box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3);
 }

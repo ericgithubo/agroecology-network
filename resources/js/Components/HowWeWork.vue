@@ -8,7 +8,7 @@
             <div class="content-grid">
                 <div class="image-block" data-aos="fade-right">
                     <img
-                        src="/public/assets/images/about.jpg"
+                        src="/public/assets/images/com.jpeg"
                         alt="Regenerative Agriculture"
                     />
                     <span class="image-tag">Community-Based</span>
@@ -74,7 +74,7 @@
 </template>
 
 <script setup>
-// No script needed
+
 </script>
 
 <style scoped>

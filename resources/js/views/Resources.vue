@@ -1,67 +1,79 @@
 <template>
-    <section
-        :class="{ 'dark-theme-events': isDarkMode }"
-        style="background-image: url('/assets/images/koti.png')"
-        class="landing-section"
-    >
-        <div class="overlay"></div>
-        <div class="landing-content">
-            <h1>Our Team Section</h1>
-            <!-- <p style="font-weight: bold; color: red">
-                    "Leave No One Behind"
-                </p>-->
-        </div>
-    </section>
+    <div>
+        <section
+            :class="{ 'dark-theme-events': isDarkMode }"
+            style="background-image: url('/assets/images/gard.jpeg')"
+            class="landing-section"
+        >
+            <div class="overlay"></div>
+            <div class="landing-content">
+                <h1>Our Team Section</h1>
+            </div>
+        </section>
 
-    <section class="team-section">
-        <h2>Meet Our Team</h2>
-        <p>Dedicated professionals working together to achieve excellence.</p>
+        <section class="team-section">
+            <h2>Meet Our Team</h2>
+            <p>
+                Dedicated professionals working together to achieve excellence.
+            </p>
 
-        <div class="team-cards">
-            <div
-                class="team-card"
-                v-for="member in teamMembers"
-                :key="member.id"
-                data-aos="fade-up"
-                :data-aos-delay="member.aosDelay"
-            >
-                <img :src="member.image" :alt="member.name" />
-                <h3>{{ member.name }}</h3>
-                <p>{{ member.title }}</p>
-                <div class="social-icons">
-                    <a
-                        v-if="member.social.linkedin"
-                        :href="member.social.linkedin"
-                        ><i class="fab fa-linkedin-in"></i
-                    ></a>
-                    <a
-                        v-if="member.social.twitter"
-                        :href="member.social.twitter"
-                        ><i class="fab fa-twitter"></i
-                    ></a>
-                    <a
-                        v-if="member.social.facebook"
-                        :href="member.social.facebook"
-                        ><i class="fab fa-facebook-f"></i
-                    ></a>
-                    <a v-if="member.social.github" :href="member.social.github"
-                        ><i class="fab fa-github"></i
-                    ></a>
+            <div class="team-cards">
+                <div
+                    class="team-card"
+                    v-for="member in teamMembers"
+                    :key="member.id"
+                    data-aos="fade-up"
+                    :data-aos-delay="member.aosDelay"
+                >
+                    <img :src="member.image" :alt="member.name" />
+                    <h3>{{ member.name }}</h3>
+                    <p>{{ member.title }}</p>
+                    <div class="social-icons">
+                        <a
+                            v-if="member.social.linkedin"
+                            :href="member.social.linkedin"
+                            ><i class="fab fa-linkedin-in"></i
+                        ></a>
+                        <a
+                            v-if="member.social.twitter"
+                            :href="member.social.twitter"
+                            ><i class="fab fa-twitter"></i
+                        ></a>
+                        <a
+                            v-if="member.social.facebook"
+                            :href="member.social.facebook"
+                            ><i class="fab fa-facebook-f"></i
+                        ></a>
+                        <a
+                            v-if="member.social.github"
+                            :href="member.social.github"
+                            ><i class="fab fa-github"></i
+                        ></a>
+                    </div>
+                    <button class="view-profile-btn" @click="openModal(member)">
+                        View Profile
+                    </button>
                 </div>
-                <button class="view-profile-btn" @click="openModal(member)">
-                    View Profile
-                </button>
             </div>
-        </div>
 
-        <div v-if="isModalOpen" class="modal" @click.self="closeModal">
-            <div class="modal-content">
-                <span class="close" @click="closeModal">&times;</span>
-                <h2>{{ selectedMember.name }}</h2>
-                <p>{{ selectedMember.bio }}</p>
+            <div v-if="isModalOpen" class="modal" @click.self="closeModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>{{ selectedMember.name }}</h2>
+                        <span class="close" @click="closeModal">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <p>{{ selectedMember.bio }}</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="close-modal-btn" @click="closeModal">
+                            Close
+                        </button>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </div>
 </template>
 
 <script setup>
@@ -71,11 +83,11 @@ import "aos/dist/aos.css";
 
 const teamMembers = ref([
     {
-         id: 1,
-  name: "OGWANG Robert Rapsy",
-  title: "Co-Founder and Programme Advisor",
-  image: "/assets/images/landing.jpg",
-  bio: `Robert is a dynamic Public Health Nutritionist, Researcher, and Project Manager with a strong
+        id: 1,
+        name: "OGWANG Robert Rapsy",
+        title: "Co-Founder and Programme Advisor",
+        image: "/assets/images/landing.jpg",
+        bio: `Robert is a dynamic Public Health Nutritionist, Researcher, and Project Manager with a strong
 passion for sustainable development. He holds a Bachelor of Science in Human Nutrition and a
 Postgraduate Diploma in Project Planning and Management from Makerere University and
 Uganda Management Institute, respectively. With over six years of frontline experience leading
@@ -95,19 +107,19 @@ environment he so passionately works to protect.
 
 Thank you, Robert, for your incredible dedication to advancing food systems transformation —
 we are truly honored to have you on our team!`,
-  social: {
-    linkedin: "#",
-    twitter: "#",
-    facebook: "#"
-  },
-  aosDelay: 0
+        social: {
+            linkedin: "#",
+            twitter: "#",
+            facebook: "#",
+        },
+        aosDelay: 0,
     },
     {
         id: 2,
         name: "Babra Adaima Akello",
         title: "Our Co-Founder and Climate Change and Resilience Advisor",
         image: "/assets/images/landing.jpg",
-          bio: `Meet Babra Adiama Akello — Our Co-Founder and Climate Change and Resilience Advisor at
+        bio: `Meet Babra Adiama Akello — Our Co-Founder and Climate Change and Resilience Advisor at
 the Rural Agroecology Network!
 Babra is a passionate advocate for transforming climate-smart agriculture and food systems
 across Africa. With a Master’s in Climate Change, Agriculture, and Food Security from the
@@ -211,7 +223,6 @@ onMounted(() => {
     justify-content: center;
     margin-bottom: 10px;
     margin-top: 80px;
-
     animation: fadeIn 1.5s ease-in;
 }
 
@@ -242,7 +253,6 @@ onMounted(() => {
 .tagline {
     font-weight: bold;
     font-size: 20px;
-    color: red;
 }
 
 @keyframes fadeIn {
@@ -259,13 +269,13 @@ onMounted(() => {
 
 body.dark-theme-body .main-content2 {
     background-color: #222;
-    color: red;
 }
 
 .team-section {
-    margin-top: 303px;
+    margin-top: 20px;
     max-width: 1200px;
-    margin: 60px auto;
+    margin-left: auto;
+    margin-right: auto;
     padding: 0 20px;
     text-align: center;
 }
@@ -288,6 +298,10 @@ body.dark-theme-body .team-section h2 {
     color: #555;
 }
 
+body.dark-theme-body .team-section p {
+    color: white;
+}
+
 .team-cards {
     display: flex;
     flex-wrap: wrap;
@@ -302,6 +316,7 @@ body.dark-theme-body .team-section h2 {
     width: 250px;
     padding: 20px;
     transition: transform 0.3s;
+    margin-bottom: 50px;
 
     display: flex;
     flex-direction: column;
@@ -376,6 +391,7 @@ body.dark-theme-body .social-icons a {
     color: #235620;
 }
 
+/* MODAL STYLES */
 .modal {
     display: flex;
     position: fixed;
@@ -385,29 +401,64 @@ body.dark-theme-body .social-icons a {
     width: 100%;
     height: 100%;
     overflow: auto;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.6);
     align-items: center;
     justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
 }
 
 .modal-content {
-    background-color: #fff;
-    padding: 20px;
+    background-color: #ecfdf5;
     border-radius: 10px;
     width: 80%;
     max-width: 500px;
     position: relative;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    overflow: hidden;
+}
+
+body.dark-theme-body .modal-content {
+    background-color: #222;
+    color: white;
+}
+
+.modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    color: white;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #235620;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+body.dark-theme-body .modal-header {
+    background-color: #235620;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.4em;
+    color: white;
+}
+
+body.dark-theme-body .modal-header h2 {
+    color: #eee;
 }
 
 .close {
     color: #aaa;
-    position: absolute;
-    top: 10px;
-    right: 20px;
-    font-size: 28px;
+    font-size: 32px;
     font-weight: bold;
     cursor: pointer;
+    line-height: 1;
+    padding: 5px;
 }
 
 .close:hover,
@@ -416,10 +467,114 @@ body.dark-theme-body .social-icons a {
     text-decoration: none;
 }
 
-@media (max-width: 600px) {
-    .team-cards {
-        flex-direction: column;
-        align-items: center;
+body.dark-theme-body .close {
+    color: #ccc;
+}
+
+body.dark-theme-body .close:hover,
+body.dark-theme-body .close:focus {
+    color: #fff;
+}
+
+.modal-body {
+    padding: 20px;
+    flex-grow: 1;
+    overflow-y: auto;
+    font-size: 1em;
+    line-height: 1.6;
+    color: #333;
+}
+
+body.dark-theme-body .modal-body {
+    color: #eee;
+}
+
+.modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #eee;
+    text-align: right;
+    background-color: #f7f7f7;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+body.dark-theme-body .modal-footer {
+    background-color: white;
+    border-top: 1px solid #666;
+}
+
+.close-modal-btn {
+    padding: 10px 20px;
+    background-color: #235620;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+.close-modal-btn:hover {
+    background-color: #1a4218;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .landing-content h1 {
+        font-size: 32px;
+    }
+
+    .team-card {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 0 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .landing-section {
+        height: 20vh;
+    }
+
+    .landing-content h1 {
+        font-size: 28px;
+    }
+
+    .team-section {
+        padding: 0 15px;
+    }
+
+    .team-section h2 {
+        font-size: 26px;
+    }
+
+    .team-section p {
+        font-size: 1em;
+    }
+
+    .team-card {
+        padding: 15px;
+    }
+
+    .team-card img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .modal-header h2 {
+        font-size: 1.2em;
+    }
+
+    .modal-body {
+        font-size: 0.9em;
+    }
+
+    .close {
+        font-size: 28px;
     }
 }
 </style>

@@ -72,7 +72,7 @@ export default {
     <div class="contact-container" :class="{ 'dark-mode': isDarkMode }">
         <section
             :class="{ 'dark-theme-events': isDarkMode }"
-            style="background-image: url('/assets/images/koti.png')"
+            style="background-image: url('/assets/images/gard.jpeg')"
             class="landing-section"
         >
             <div class="overlay"></div>
@@ -297,7 +297,7 @@ body.dark-theme-body .socials a {
 .form-section,
 .info-section {
     flex: 1 1 45%;
-    background: #c9dec7;
+    background-color: #ecfdf5;
     color: #235620;
     padding: 30px;
     border-radius: 12px;

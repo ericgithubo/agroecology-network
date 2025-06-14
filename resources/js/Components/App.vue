@@ -1,23 +1,20 @@
 <script>
-
 import Nav from "./Nav.vue";
 import Footer from "./Footer.vue";
-
 import { useRoute } from "vue-router";
 
 export default {
     components: {
-                                                                                                                                                                                                        Nav,
+        Nav,
         Footer,
-                                                                                                    
     },
 
     setup() {
         const route = useRoute();
         return {
             route,
-        }
-    }
+        };
+    },
 };
 </script>
 
@@ -27,7 +24,6 @@ export default {
         <main class="main-content">
             <router-view />
         </main>
-        <Footer v-if="!route.meta.hideLayout"/>
-        
+        <Footer v-if="!route.meta.hideLayout" />
     </div>
 </template>
