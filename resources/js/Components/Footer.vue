@@ -30,6 +30,9 @@ const isDarkMode = ref(false);
                         <a href="https://www.linkedin.com/company/rural-agroecology-network/"
                             ><i class="fab fa-linkedin-in"></i
                         ></a>
+                        <a href="https://x.com/RuralAgroNet?t=2H8Iq0QbfPWcgZWlQxnYdA&s=09"
+                            ><i class="fab fa-x-twitter"></i
+                        ></a>
 
                         <a href="https://www.instagram.com/rural.agroecology.network?igsh=YzljYTk1ODg3Zg=="
                             ><i class="fab fa-instagram"></i
@@ -43,7 +46,7 @@ const isDarkMode = ref(false);
                     <p><a href="#">Resources</a></p>
                     <p><a href="#">Gallery</a></p>
                     <p><a href="#">Blogs/News</a></p>
-                    <p><a href="#">Our-Team</a></p>
+                    <p><a href="#">Our Team</a></p>
                     <p><a href="#">Contact-us</a></p>
                 </div>
 
@@ -63,15 +66,19 @@ const isDarkMode = ref(false);
                     </p>
                     <p><i class="fas fa-phone me-2"></i>+256790901562</p>
                     <div class="button-group">
-                        <a href="#" id="one" class="download-btn"
-                            >Partner with us</a
-                        >
+                        
+                        <router-link to="/contact-us" id="one" class="download-btn">Partner with us</router-link>
+                        
+
+
                         <a href="#" id="two" class="story-btn"
                             >Donate to support</a
                         >
                     </div>
                 </div>
             </div>
+
+            
 
             <div class="footer-bottom text-center mt-4">
                 <p class="mb-0">
@@ -86,6 +93,32 @@ const isDarkMode = ref(false);
                 </p>
             </div>
         </div>
+
+         <div
+                    class="fixed-bottom-right"
+                    style="margin-bottom: 70px; right: 20px"
+                >
+                    <a
+                        class="twitter-dm-button w3-btn w3-green floating-icon"
+                        href="https://wa.me/256790901562"
+                    >
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+
+                <div
+                    class="fixed-bottom-right"
+                    style="bottom: 80px; right: 80px; margin-bottom: 10px"
+                >
+                
+                    <a
+                        class="twitter-dm-button w3-btn w3-black floating-icon"
+                        href="https://x.com/RuralAgroNet?t=2H8Iq0QbfPWcgZWlQxnYdA&s=09"
+                    >
+                        <i class="fab fa-x-twitter"></i>
+                    </a>
+                
+                </div>
     </footer>
 </template>
 
@@ -269,5 +302,42 @@ body.dark-theme-body #two {
         font-size: 1em;
         padding: 12px 24px;
     }
+}
+
+.fixed-bottom-right {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 1000;
+}
+
+.floating-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    color: white;
+    text-decoration: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.w3-btn {
+    padding: 8px 16px;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    background-color: transparent;
+}
+
+.w3-green {
+    background-color: #4caf50 !important;
+}
+
+.w3-black {
+    background-color: #000 !important;
 }
 </style>

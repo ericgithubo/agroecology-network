@@ -147,7 +147,7 @@ body.dark-theme-body .section-header h2 {
     position: absolute;
     top: 20px;
     left: 20px;
-    background-color: #059669;
+    background-color:#235620;
     color: #fff;
     padding: 6px 12px;
     font-size: 0.75rem;

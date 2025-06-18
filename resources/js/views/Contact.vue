@@ -128,6 +128,9 @@ export default {
                         target="_blank"
                         ><i class="fab fa-facebook-f"></i
                     ></a>
+                    <a href="https://x.com/RuralAgroNet?t=2H8Iq0QbfPWcgZWlQxnYdA&s=09"
+                            ><i class="fab fa-x-twitter"></i
+                        ></a>
                     <a
                         href="https://www.youtube.com/@RuralAgroecologyNetwork"
                         target="_blank"

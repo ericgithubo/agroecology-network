@@ -51,7 +51,7 @@ export default {
     <div>
         <section
             :class="{ 'dark-theme-events': isDarkMode }"
-            style="background-image: url('/assets/images/koti.png')"
+            style="background-image: url('/assets/images/gard.jpeg')"
             class="landing-section"
         >
             <div class="overlay"></div>
@@ -170,14 +170,14 @@ export default {
                             <li>
                                 ▪ Economic marginalization, especially for women
                                 and youth, who often lack opportunities for
-                                stable livelihoods. Since out start, we continue
+                                stable livelihoods. Since our start, we continue
                                 to mobilize local farmers, women’s groups, and
                                 youth to spearhead a movement rooted in
                                 agroecological and food systems transformation.
                             </li>
                         </ul>
 
-                        <h3 class="modal-h3">Our focus areas include</h3>
+                        <h3 class="modal-h3">With these devastating crises, our work is building;</h3>
 
                         <ul>
                             <li>

@@ -28,9 +28,14 @@ onMounted(() => {
             <p class="text-secondary dark-theme-text-secondary mb-5">
                 Become a volunteer and be part of a movement that changes lives.
                 Your passion and time can make a meaningful difference. Let's
-                work together toward a better world.
+                work together to build a sustainable food systems that benefits the most vulnerable
+                persons around the world.
             </p>
-            <button class="volunteer-btn2">Volunteer with us</button>
+            <!--<button class="volunteer-btn2">Volunteer with us</button>-->
+            <a href="mailto:Info@ruralagronet.org" class="email-link">
+           <button class="volunteer-btn2">Volunteer with us</button>
+</a>
+
         </div>
     </section>
 </template>

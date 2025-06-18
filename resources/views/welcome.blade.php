@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>RAN-UGANDA</title>
+<title>Rural Agroecological Network</title>
 <!-- Favicon -->
 
 <link rel="icon" href="{{ asset('assets/images/ran2.jpg') }}" type="image/x-icon">

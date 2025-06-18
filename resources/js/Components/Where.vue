@@ -47,7 +47,7 @@
 }
 
 body.dark-theme-body .where-we-work-section {
-    background-color: #121212;
+    background-color: #222;
 }
 
 .container {

@@ -90,7 +90,7 @@ export default {
                 >
 
                 <router-link
-                    to="/resources"
+                    to="/our-team"
                     class="ojede"
                     :class="{ 'dark-theme-link': isDarkMode }"
                     @click.native="closeMenu"
@@ -98,7 +98,7 @@ export default {
                 >
 
                 <router-link
-                    to="/blogs"
+                    to="/our-gallery"
                     :class="{ 'dark-theme-link': isDarkMode }"
                     @click.native="closeMenu"
                     >Gallery</router-link
@@ -121,14 +121,14 @@ export default {
                         }"
                     >
                         <router-link
-                            to="/team"
+                            to="/blogs"
                             class="dropdown-item"
                             :class="{ 'dark-theme-link': isDarkMode }"
                             @click.native="closeDropdown"
                             >Blogs/News</router-link
                         >
                         <router-link
-                            to="/gallery"
+                            to="/resources"
                             class="dropdown-item"
                             :class="{ 'dark-theme-link': isDarkMode }"
                             @click.native="closeDropdown"
@@ -138,7 +138,7 @@ export default {
                 </div>
 
                 <router-link
-                    to="/ok"
+                    to="/contact-us"
                     :class="{ 'dark-theme-link': isDarkMode }"
                     @click.native="closeMenu"
                     >Contact Us</router-link
