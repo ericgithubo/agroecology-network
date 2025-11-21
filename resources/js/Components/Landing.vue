@@ -8,7 +8,18 @@
                 </h1>
                 <p>“Building Rural Resilience”</p>
                 <div class="button-group">
+                    <!--
                     <a href="#" class="download-btn">Donate to us</a>
+                    <a href="#" class="download-btn">❤️ Donate to us</a>
+                -->
+                    <a href="#" class="download-btn">
+                        <i
+                            style="font-size: 20px"
+                            class="fas fa-heart green-heart"
+                        ></i>
+                        Donate to us
+                    </a>
+
                     <a href="#" class="story-btn">Watch Our Story</a>
                 </div>
             </div>

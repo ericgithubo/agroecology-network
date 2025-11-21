@@ -59,7 +59,7 @@ const isDarkMode = ref(false);
 
                 <div class="col-md-3 mb-4">
                     <h6>Contact</h6>
-                    <p><i class="fas fa-map-marker-alt me-2"></i>Kawang Village, Alerek Sub County, P.0 Box 870168, Kotido, Uganda</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>Kawang Village, Alerek Town Council, P.0 Box 870168, Kotido, Uganda</p>
                     <p>
                         <i class="fas fa-envelope me-2"></i
                         >info@ruralagronet.org

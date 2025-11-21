@@ -173,6 +173,52 @@ capacity building, and innovation across Rural Agroecology Network’s agri-food
         },
         aosDelay: 200,
     },
+
+
+     {
+        id: 3,
+        name: "Akong Christine",
+        title: "Community Liaison Officer ",
+        image: "/assets/images/christine.png",
+        bio: `Akong Christine holds a Bachelor's degree in Community Psychology from Makerere University and has over five years of experience working with organizations to strengthen coordination and partnerships between communities and implementing partners. She is passionate about community empowerment, psychosocial support, and inclusive development. 
+
+Christine has successfully facilitated community engagement processes, built strong stakeholder relationships, and contributed to the design and delivery of impactful programs. 
+
+Her professional approach is rooted in empathy, collaboration, and evidence-based practice, making her a valuable asset in bridging gaps between our rural communities and other development actors for a sustainable and people-centered solutions.
+`,
+        social: {
+            linkedin: "#",
+            twitter: "#",
+            facebook: "#",
+            instagram:"#"
+        },
+        aosDelay: 200,
+    },
+
+
+     {
+        id: 3,
+        name: "Omia Emmanuel",
+        title: "Agricultural Engineer and emerging leader in Smart Farming Technologies.",
+        image: "/assets/images/omia.jpg",
+        bio: `Emmanuel Omia is a very passionate Agricultural Engineer and emerging leader in Smart Farming Technologies.
+
+He is currently a Graduate Researcher in the Department of Smart Agricultural Systems at Chungnam National University (CNU), South Korea, where he is pursuing Integrated Masters and PhD in Agricultural Machinery Engineering. Previously, he held a Bachelor’s degree in Agricultural Engineering from Makerere University.
+
+His research focuses on Nondestructive Biosensing, applying cutting-edge 3D scanning and hyperspectral imaging to develop robotic and drone-based systems for field crop monitoring and phenotyping. His innovative work contributes to more precise, data-driven approaches to crop management—essential for building resilient food systems in the face of climate change.
+
+He has already co-authored five peer-reviewed journal articles, a testament to his dedication and growing impact in the fields of spectroscopic analysis, 3D point cloud modeling, and smart agriculture.
+
+At RAN, Emmanuel will be steering the development of local context specific agro-bioscience innovation tailored to boost rural innovation in Agroecology and Regenerative Agriculture 
+.`,
+        social: {
+            linkedin: "#",
+            twitter: "#",
+            facebook: "#",
+            instagram:"#"
+        },
+        aosDelay: 200,
+    },
        {
         id: 3,
         name: "Emma-Louise Smith",

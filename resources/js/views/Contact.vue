@@ -116,7 +116,7 @@ export default {
                 <h2>Get in Touch</h2>
                 <p>
                     <strong>Address:</strong> Head Office: Kawang Village,
-                    Alerek Sub County, P.0 Box 870168, Kotido, Uganda
+                    Alerek Town Council, P.0 Box 870168, Kotido, Uganda
                 </p>
                 <p><strong>Phone:</strong> +256790901562</p>
                 <p><strong>Email:</strong> info@ruralagronet.org</p>

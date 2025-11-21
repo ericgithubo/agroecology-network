@@ -152,7 +152,7 @@ export default {
                 >
                     <i :class="isDarkMode ? 'bx bx-sun' : 'bx bx-moon'"></i>
                     <span class="theme-label">{{
-                        isDarkMode ? "Light Mode" : "Dark Mode"
+                       isDarkMode ? "" : ""
                     }}</span>
                 </button>
             </nav>
@@ -381,15 +381,22 @@ body.dark-theme-body .logo-text {
 
 .theme-toggle {
     background: none;
-    border: 2px solid #235620;
     padding: 2px 3px;
     border-radius: 10px;
     color: black;
     font-size: 28px;
     cursor: pointer;
     outline: none;
-    transition: color 0.3s ease;
+    transition: color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
+
+.theme-toggle:hover {
+    
+    color: #333333; /* Optional background for hover */
+    box-shadow: 0 4px 10px rgba(); /* Adds soft shadow */
+    transform: scale(1.2); /* Slight zoom-in effect */
+}
+
 
 .theme-label {
     font-size: 18px;
