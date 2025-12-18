@@ -144,6 +144,14 @@ export default {
                     >Contact Us</router-link
                 >
 
+                <router-link
+                    to="/donate"
+                    class="donate-btn"
+                    :class="{ 'dark-theme-button': isDarkMode }"
+                    @click.native="closeMenu"
+                    >Donate</router-link
+                >
+
                 <button
                     @click="toggleTheme"
                     class="theme-toggle"

@@ -71,8 +71,8 @@ const isDarkMode = ref(false);
                         
 
 
-                        <a href="#" id="two" class="story-btn"
-                            >Donate to support</a
+                        <router-link to="/donate" id="two" class="story-btn"
+                            >Donate to support</router-link
                         >
                     </div>
                 </div>

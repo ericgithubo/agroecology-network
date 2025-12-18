@@ -12,13 +12,13 @@
                     <a href="#" class="download-btn">Donate to us</a>
                     <a href="#" class="download-btn">❤️ Donate to us</a>
                 -->
-                    <a href="#" class="download-btn">
+                    <router-link to="/donate" class="download-btn">
                         <i
                             style="font-size: 20px"
                             class="fas fa-heart green-heart"
                         ></i>
                         Donate to us
-                    </a>
+                    </router-link>
 
                     <a href="#" class="story-btn">Watch Our Story</a>
                 </div>

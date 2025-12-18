@@ -6,6 +6,7 @@ import Blogs from "./views/Blogs.vue";
 import OurTeam from "./views/OurTeam.vue";
 import OurGallery from "./views/OurGallery.vue";
 import About from "./views/About.vue";
+import Donate from "./views/Donate.vue";
 import NotFound from "./views/NotFound.vue";
 
 const routes = [
@@ -16,6 +17,7 @@ const routes = [
     { path: "/our-team", name: "OurTeam", component: OurTeam },
     { path: "/contact-us", name: "Contact", component: Contact },
     { path: "/About-us", name: "About", component: About },
+    { path: "/donate", name: "Donate", component: Donate },
 
     {
         path: "/:pathMatch(.*)*",
