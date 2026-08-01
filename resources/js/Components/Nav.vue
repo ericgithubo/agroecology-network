@@ -40,324 +40,200 @@ export default {
 </script>
 
 <template>
-    <div>
-        <header class="header" :class="{ 'dark-theme-header': isDarkMode }">
-            <a
-                class="navbar-brand logo"
-                href="#"
-                :class="{ 'dark-theme-logo': isDarkMode }"
-            >
-                <img
-                    src="/public/assets/images/ran2.jpg"
-                    alt="Logo"
-                    width="60"
-                    height="60"
-                    class="logo"
-                />
-                <span class="logo-text"></span>
-            </a>
+    <header class="header" :class="{ 'dark-theme-header': isDarkMode }">
+        <a class="navbar-brand logo" href="#" :class="{ 'dark-theme-logo': isDarkMode }">
+            <img src="/public/assets/images/ran2.jpg" alt="Logo" class="logo" />
+            <span class="brand-copy">
+                <strong>Rural Agroecological Network</strong>
+                <small>Community-led climate and food action</small>
+            </span>
+        </a>
 
-            <input type="checkbox" id="check" v-model="menuOpen" />
-            <label
-                for="check"
-                class="icons"
-                :class="{ 'dark-theme-icons': isDarkMode }"
-            >
-                <i class="bx bx-menu" id="menu-icon" v-show="!menuOpen"></i>
-                <i class="bx bx-x" id="close-icon" v-show="menuOpen"></i>
-            </label>
+        <input type="checkbox" id="check" v-model="menuOpen" />
+        <label for="check" class="icons" :class="{ 'dark-theme-icons': isDarkMode }">
+            <i class="bx bx-menu" id="menu-icon" v-show="!menuOpen"></i>
+            <i class="bx bx-x" id="close-icon" v-show="menuOpen"></i>
+        </label>
 
-            <nav
-                class="navbar"
-                :class="{
-                    'show-nav': menuOpen,
-                    'dark-theme-navbar': isDarkMode,
-                }"
-            >
-                <router-link
-                    to="/"
-                    :class="{ 'dark-theme-link': isDarkMode }"
-                    @click.native="closeMenu"
-                    >Home</router-link
-                >
-
-                <router-link
-                    to="/About-us"
-                    class="ojede"
-                    :class="{ 'dark-theme-link': isDarkMode }"
-                    @click.native="closeMenu"
-                    >About Us</router-link
-                >
-
-                <router-link
-                    to="/our-team"
-                    class="ojede"
-                    :class="{ 'dark-theme-link': isDarkMode }"
-                    @click.native="closeMenu"
-                    >Our Team</router-link
-                >
-
-                <router-link
-                    to="/our-gallery"
-                    :class="{ 'dark-theme-link': isDarkMode }"
-                    @click.native="closeMenu"
-                    >Gallery</router-link
-                >
-
-                <div class="custom-dropdown">
-                    <div
-                        class="custom-dropdown-toggle"
-                        :class="{ 'dark-theme-link': isDarkMode }"
-                        @click="toggleDropdown"
-                    >
-                        Discover
-                        <i class="bx bx-chevron-down"></i>
-                    </div>
-                    <div
-                        class="custom-dropdown-menu"
-                        :class="{
-                            show: showDropdown,
-                            'dark-theme-dropdown': isDarkMode,
-                        }"
-                    >
-                        <router-link
-                            to="/blogs"
-                            class="dropdown-item"
-                            :class="{ 'dark-theme-link': isDarkMode }"
-                            @click.native="closeDropdown"
-                            >Blogs/News</router-link
-                        >
-                        <router-link
-                            to="/resources"
-                            class="dropdown-item"
-                            :class="{ 'dark-theme-link': isDarkMode }"
-                            @click.native="closeDropdown"
-                            >Resources/Library</router-link
-                        >
-                    </div>
+        <nav class="navbar" :class="{ 'show-nav': menuOpen, 'dark-theme-navbar': isDarkMode }">
+            <router-link to="/" class="nav-link" :class="{ 'dark-theme-link': isDarkMode }" @click.native="closeMenu">Home</router-link>
+            <router-link to="/About-us" class="nav-link" :class="{ 'dark-theme-link': isDarkMode }" @click.native="closeMenu">About Us</router-link>
+            <router-link to="/our-team" class="nav-link" :class="{ 'dark-theme-link': isDarkMode }" @click.native="closeMenu">Our Team</router-link>
+            <router-link to="/our-gallery" class="nav-link" :class="{ 'dark-theme-link': isDarkMode }" @click.native="closeMenu">Gallery</router-link>
+            <div class="custom-dropdown">
+                <div class="custom-dropdown-toggle nav-link" :class="{ 'dark-theme-link': isDarkMode }" @click="toggleDropdown">
+                    Discover
+                    <i class="bx bx-chevron-down"></i>
                 </div>
-
-                <router-link
-                    to="/contact-us"
-                    :class="{ 'dark-theme-link': isDarkMode }"
-                    @click.native="closeMenu"
-                    >Contact Us</router-link
-                >
-
-                <router-link
-                    to="/donate"
-                    class="donate-btn"
-                    :class="{ 'dark-theme-button': isDarkMode }"
-                    @click.native="closeMenu"
-                    >Donate</router-link
-                >
-
-                <button
-                    @click="toggleTheme"
-                    class="theme-toggle"
-                    :class="{ 'dark-theme-button': isDarkMode }"
-                    @click.native="closeMenu"
-                >
-                    <i :class="isDarkMode ? 'bx bx-sun' : 'bx bx-moon'"></i>
-                    <span class="theme-label">{{
-                       isDarkMode ? "" : ""
-                    }}</span>
-                </button>
-            </nav>
-        </header>
-    </div>
+                <div class="custom-dropdown-menu" :class="{ show: showDropdown, 'dark-theme-dropdown': isDarkMode }">
+                    <router-link to="/blogs" class="dropdown-item" :class="{ 'dark-theme-link': isDarkMode }" @click.native="closeDropdown">Blogs/News</router-link>
+                    <router-link to="/resources" class="dropdown-item" :class="{ 'dark-theme-link': isDarkMode }" @click.native="closeDropdown">Resources/Library</router-link>
+                </div>
+            </div>
+            <router-link to="/contact-us" class="nav-link" :class="{ 'dark-theme-link': isDarkMode }" @click.native="closeMenu">Contact Us</router-link>
+            <router-link to="/donate" class="donate-btn" :class="{ 'dark-theme-button': isDarkMode }" @click.native="closeMenu">Donate</router-link>
+            <button @click="toggleTheme" class="theme-toggle" :class="{ 'dark-theme-button': isDarkMode }">
+                <i :class="isDarkMode ? 'bx bx-sun' : 'bx bx-moon'"></i>
+            </button>
+        </nav>
+    </header>
 </template>
 
 <style>
-.logo {
-    border-radius: 50px;
-}
 body {
-    font-family: sans-serif;
+    font-family: "Inter", sans-serif;
     margin: 0;
     padding: 0;
-    background: linear-gradient(to right, #f9f9f9, #eaf1f8);
+    background: linear-gradient(to right, #f8fbf8, #eef7ee);
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 body.dark-theme-body {
-    background: linear-gradient(to right, #222, #222);
-    color: #eee;
-}
-
-.scroll-banner.dark-theme-banner {
-    background-color: #adceee;
-    color: #003366;
-}
-
-body.dark-theme-body .scroll-content {
-    color: #003366;
-}
-
-@keyframes continuousScroll {
-    0% {
-        transform: translateX(100%);
-    }
-    100% {
-        transform: translateX(-100%);
-    }
-}
-
-.line-break {
-    display: none;
-}
-
-@media (max-width: 600px) {
-    .scroll-content {
-        white-space: normal;
-        font-size: 13px;
-        text-align: center;
-        animation: none;
-    }
-    .line-break {
-        display: inline;
-    }
+    background: linear-gradient(to right, #07110a, #132b18);
+    color: #f5f5f5;
 }
 
 .header {
     position: fixed;
-    top: 35px;
-    left: 0;
-    width: 100%;
-    padding: 12px 12%;
-    background-color: white;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1220px, calc(100% - 1.5rem));
+    padding: 0.8rem 1rem;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: -35px;
     z-index: 998;
-    transition: background-color 0.3s ease;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    box-shadow: 0 16px 40px rgba(17, 24, 39, 0.08);
+    border: 1px solid rgba(20, 83, 45, 0.1);
+    border-radius: 999px;
 }
 
 .header.dark-theme-header {
-    background-color: #222;
+    background: rgba(11, 17, 13, 0.92);
+    border-color: rgba(187, 247, 208, 0.16);
 }
 
 .navbar-brand.logo {
     display: flex;
     align-items: center;
+    gap: 0.75rem;
     text-decoration: none;
-    color: black;
-    font-weight: bold;
-    font-size: 20px;
-    transition: color 0.3s ease;
 }
 
-.navbar-brand.logo.dark-theme-logo {
-    color: #eee;
+.brand-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
 }
 
-.logo-text {
-    margin-left: -5px;
-    font-size: inherit;
-    font-weight: inherit;
-    color: black;
-    font-weight: bold;
+.brand-copy strong {
+    color: #14532d;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
 }
 
-body.dark-theme-body .logo-text {
-    color: white;
+.brand-copy small {
+    color: #4b5563;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+
+.logo {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 999px;
+    border: 2px solid #dbe7dc;
+    box-shadow: 0 8px 18px rgba(22, 101, 52, 0.12);
 }
 
 .navbar {
     display: flex;
     align-items: center;
-
-    flex-wrap: wrap;
-    transition: background-color 0.3s ease;
-    justify-content: flex-end;
+    gap: 0.25rem;
 }
 
-.navbar > * {
-    margin-left: 18px;
-}
-
-.navbar > *:first-child {
-    margin-left: 0;
-}
-
-.navbar a {
-    color: black;
+.navbar a,
+.custom-dropdown-toggle {
     text-decoration: none;
-    font-weight: 650;
-    font-size: 18px;
+    color: #1f2937;
+    font-weight: 600;
+    padding: 0.6rem 0.8rem;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+}
+
+.navbar a:hover,
+.custom-dropdown-toggle:hover,
+.nav-link.router-link-exact-active {
+    background: #ecfdf5;
+    color: #166534;
+    box-shadow: inset 0 0 0 1px rgba(22, 101, 52, 0.08);
+}
+
+.dark-theme-link {
+    color: #f5f5f5 !important;
+}
+
+.donate-btn,
+.theme-toggle {
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+}
+
+.donate-btn {
+    background: linear-gradient(135deg, #166534 0%, #1f7a38 100%);
+    color: white;
+    box-shadow: 0 8px 20px rgba(22, 101, 52, 0.16);
+    margin-left: 0.2rem;
+}
+
+.theme-toggle {
+    background: #f3f4f6;
+    color: #1f2937;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.68rem;
+}
+
+.custom-dropdown {
     position: relative;
-    transition: color 0.3s ease;
-    padding: 4px 0;
 }
 
-.navbar a:hover {
-    color: #235620;
-}
-
-.navbar a::after {
-    content: "";
+.custom-dropdown-menu {
     position: absolute;
-    width: 0;
-    height: 2px;
-    background: green;
+    top: 2.5rem;
     left: 0;
-    bottom: 0;
-    transition: width 0.3s ease-in-out;
-}
-
-.navbar a:hover::after,
-.navbar a.router-link-active::after {
-    width: 100%;
-}
-
-.navbar a.router-link-active {
-    color: #235620;
-}
-
-.navbar a.dark-theme-link {
-    color: white;
-}
-
-.navbar a.dark-theme-link:hover {
-    color: #235620;
-}
-
-.navbar a.dark-theme-link.router-link-active {
-    color: #235620;
-}
-
-.navbar a.dark-theme-link::after {
+    display: none;
+    min-width: 200px;
     background: white;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
 }
 
-.navbar .donate-btn {
-    background-color: white;
-    border: 2px solid #0d6efd;
-    color: #222;
-    padding: 8px 16px;
-    border-radius: 10px;
-    font-weight: bold;
-    transition: background 0.3s, color 0.3s;
+.custom-dropdown-menu.show {
+    display: block;
 }
 
-.navbar .donate-btn:hover {
-    background-color: #0d6efd;
-    color: white;
-    text-decoration: none;
+.dropdown-item {
+    display: block;
+    padding: 0.8rem 1rem;
+    color: #1f2937;
 }
 
-.navbar .donate-btn.dark-theme-button {
-    background-color: #0d6efd;
-    color: white;
-}
-
-.navbar .donate-btn.dark-theme-button:hover {
-    border: 1px solid #0d6efd;
-    background-color: white;
-    color: #0d6efd;
-    text-decoration-line: none;
+.dropdown-item:hover {
+    background: #f3f4f6;
 }
 
 #check {
@@ -365,19 +241,57 @@ body.dark-theme-body .logo-text {
 }
 
 .icons {
-    position: absolute;
-    right: 8%;
-    font-size: 28px;
-    color: black;
     display: none;
-    cursor: pointer;
-    transition: color 0.3s ease;
-    align-items: center;
 }
 
-.icons.dark-theme-icons {
-    color: #eee;
+@media (max-width: 980px) {
+    .icons {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.7rem;
+        cursor: pointer;
+    }
+
+    .navbar {
+        position: absolute;
+        top: calc(100% + 0.65rem);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem 1rem 1.1rem;
+        background: rgba(248, 253, 249, 0.98);
+        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.14);
+        display: none;
+        border-radius: 1.2rem;
+        border: 1px solid rgba(20, 83, 45, 0.08);
+    }
+
+    .navbar.dark-theme-navbar {
+        background: rgba(24, 34, 27, 0.98);
+        border-color: rgba(187, 247, 208, 0.14);
+    }
+
+    .show-nav {
+        display: flex;
+    }
+
+    .custom-dropdown-menu {
+        position: static;
+        box-shadow: none;
+        background: transparent;
+        display: none;
+        margin-top: 0.25rem;
+        border: 0;
+    }
+
+    .custom-dropdown-menu.show {
+        display: block;
+    }
 }
+
+
 
 #menu-icon {
     display: inline;
@@ -418,52 +332,45 @@ body.dark-theme-body .logo-text {
 }
 
 @media (max-width: 768px) {
+    .brand-copy {
+        display: none;
+    }
+
     .navbar {
-        position: absolute;
-        top: 100%;
-        left: 0;
         width: 100%;
-        background-color: #ecfdf5;
-        flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
         overflow: hidden;
         display: none;
     }
 
     .navbar-brand.logo {
-        padding-top: 8px;
+        padding-top: 2px;
     }
 
     .navbar > * {
         margin-left: 0;
     }
 
-    .navbar.dark-theme-navbar {
-        background-color: #1e2620;
-    }
-
-    .navbar a {
+    .navbar a,
+    .custom-dropdown-toggle {
         display: block;
-        font-size: 1.1rem;
-        margin: 1rem 0;
-        text-align: center;
-        transform: translateY(-20px);
+        padding: 0.75rem 0.9rem;
+        margin: 0.2rem 0;
+        text-align: left;
+        transform: translateY(-12px);
         opacity: 0;
         transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .header {
-        margin-top: -35px;
     }
 
     #check:checked ~ .navbar {
         display: flex;
     }
 
-    #check:checked ~ .navbar a {
+    #check:checked ~ .navbar a,
+    #check:checked ~ .navbar .custom-dropdown-toggle {
         transform: translateY(0);
         opacity: 1;
-        transition-delay: calc(0.15s * var(--i));
+        transition-delay: calc(0.08s * var(--i));
     }
 
     .icons {
