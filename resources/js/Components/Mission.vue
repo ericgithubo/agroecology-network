@@ -1,183 +1,52 @@
 <template>
-    <section
-        class="accordion-container"
-        :class="{ 'dark-theme': isDark }"
-        data-aos="fade-up"
-    >
-        <h2>Our Mission, Vision & Commitment</h2>
-        <!--
-    <p class="description">
-      We are dedicated to fostering sustainable development, empowering communities,
-      and promoting gender equality to build a better future for all.
-    </p>
-  -->
-
-        <div
-            v-for="(item, index) in items"
-            :key="index"
-            class="accordion-item"
-            data-aos="fade-up"
-            data-aos-delay="100"
-        >
-            <div
-                class="accordion-header"
-                :class="{ open: openIndex === index }"
-                @click="toggle(index)"
-            >
-                <i :class="item.icon"></i>
-                {{ item.title }}
-                <span>{{ openIndex === index ? "▲" : "▼" }}</span>
+    <section class="bg-slate-50 py-24">
+        <div class="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
+            <div class="overflow-hidden rounded-[2rem] border border-emerald-100 shadow-2xl">
+                <div class="h-full min-h-[320px] bg-cover bg-center p-8" style="background-image: linear-gradient(135deg, rgba(2, 6, 23, 0.82), rgba(6, 78, 59, 0.64)), url('/assets/images/about.jpg');">
+                    <div class="max-w-lg rounded-[1.5rem] bg-white/90 p-8 shadow-xl backdrop-blur">
+                        <p class="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-700">Mission and vision</p>
+                        <h2 class="mt-4 text-3xl font-bold text-slate-900">Our work is driven by dignity, land restoration, and community power.</h2>
+                        <p class="mt-4 text-base leading-7 text-slate-700">
+                            We partner with rural communities to restore soils, revive biodiversity, improve food security, and grow leadership across generations.
+                        </p>
+                    </div>
+                </div>
             </div>
-            <div class="accordion-body" :class="{ show: openIndex === index }">
-                <p>{{ item.content }}</p>
+
+            <div class="grid gap-4 md:grid-cols-2">
+                <div v-for="item in highlights" :key="item.title" class="rounded-[1.5rem] border border-emerald-100 bg-white p-6 shadow-lg transition hover:-translate-y-1 hover:shadow-xl dark:border-emerald-800 dark:bg-slate-900 dark:shadow-slate-950/30">
+                    <div class="mb-4 inline-flex rounded-full bg-emerald-100 p-3 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-200">
+                        <i :class="item.icon"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 dark:text-slate-100">{{ item.title }}</h3>
+                    <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{{ item.content }}</p>
+                </div>
             </div>
         </div>
     </section>
 </template>
 
-<script>
-import AOS from "aos";
-import "aos/dist/aos.css";
-
-export default {
-    name: "AccordionFAQ",
-    data() {
-        return {
-            openIndex: null,
-            isDark: false,
-            items: [
-                {
-                    title: "Our Mission",
-                    icon: "fas fa-bullseye",
-                    content:
-                        "To empower rural communities by promoting biodiversity conservation, enhancing environmental restoration, and improving food security through sustainable agroecological practices that foster resilience, nutrition, and economic well-being.",
-                },
-                {
-                    title: "Our Vision",
-                    icon: "fas fa-eye",
-                    content:
-                        "A resilient rural community where biodiversity thrives, ecosystems are restored, and farmers achieve sustainable livelihoods through agroecological practices.",
-                },
-                {
-                    title: "Gender Equality",
-                    icon: "fas fa-venus-mars",
-                    content:
-                        "We prioritize the inclusion of women and youth in all our initiatives, ensuring gender-responsive programming that empowers rural women and youths as stewards of the land and agents of change.",
-                },
-            ],
-        };
+<script setup>
+const highlights = [
+    {
+        title: "Our mission",
+        icon: "fas fa-bullseye text-lg",
+        content: "To empower rural communities through sustainable agroecological practices that restore ecosystems, strengthen food security, and improve livelihoods.",
     },
-    mounted() {
-        AOS.init({ duration: 800 });
+    {
+        title: "Our vision",
+        icon: "fas fa-eye text-lg",
+        content: "A resilient rural future where biodiversity flourishes, farmers lead local change, and healthy landscapes sustain generations.",
     },
-    methods: {
-        toggle(index) {
-            this.openIndex = this.openIndex === index ? null : index;
-        },
+    {
+        title: "Gender equity",
+        icon: "fas fa-venus-mars text-lg",
+        content: "We prioritize the inclusion of women and youths, ensuring they are leaders in training, decision-making, and community transformation.",
     },
-};
+    {
+        title: "Community commitment",
+        icon: "fas fa-hands-helping text-lg",
+        content: "Every initiative is shaped with local people, ensuring relevance, ownership, and long-term sustainability.",
+    },
+];
 </script>
-
-<style scoped>
-.accordion-container {
-    max-width: 900px;
-    margin: 60px auto;
-    padding: 20px;
-    border-radius: 12px;
-    transition: background-color 0.3s, color 0.3s;
-    background-color: white;
-    color: #333;
-}
-
-body.dark-theme-body .accordion-container {
-    background-color: #253328;
-    color: white;
-}
-
-.accordion-container h2 {
-    text-align: center;
-    font-size: 30px;
-    font-weight: bold;
-    margin-bottom: 10px;
-    color: #235620;
-}
-
-body.dark-theme-body .accordion-container h2 {
-    color: white;
-}
-
-.description {
-    text-align: center;
-    font-size: 1.1em;
-    margin-bottom: 40px;
-    color: #555;
-}
-
-.accordion-container.dark-theme .description {
-    color: #ccc;
-}
-
-.accordion-item {
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    margin-bottom: 12px;
-    background-color: #fff;
-    transition: all 0.3s ease;
-}
-
-.dark-theme .accordion-item {
-    background-color: #2a2a2a;
-    border-color: #444;
-}
-
-.accordion-header {
-    cursor: pointer;
-    padding: 16px 20px;
-    font-size: 1.1em;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    background-color: #235620;
-    color: #fff;
-    transition: background-color 0.3s;
-}
-
-.accordion-header i {
-    margin-right: 12px;
-}
-
-.accordion-header span {
-    margin-left: auto;
-    font-size: 1em;
-}
-
-.accordion-header.open {
-    background-color: #235620;
-}
-
-.accordion-body {
-    padding: 20px;
-    background-color: #f1f1f1;
-    color: #235620;
-    display: none;
-}
-
-.dark-theme .accordion-body {
-    background-color: #3a3a3a;
-    color: #eee;
-}
-
-.accordion-body.show {
-    display: block;
-}
-
-@media (max-width: 600px) {
-    .accordion-container h2 {
-        font-size: 2em;
-    }
-
-    .accordion-header {
-        font-size: 1em;
-    }
-}
-</style>

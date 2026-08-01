@@ -1,22 +1,24 @@
 <script>
+import AOS from "aos";
+import "aos/dist/aos.css";
+
 export default {
     name: "SickleCellGallery",
     data() {
         return {
             isDarkMode: false,
             images: [
-                { src: "/assets/images/sedd.jpg", alt: "Gallery Image 1" },
-                { src: "/assets/images/about.jpg", alt: "Gallery Image 2" },
-                { src: "/assets/images/faq.jpg", alt: "Gallery Image 3" },
-                { src: "/assets/images/landing.jpg", alt: "Gallery Image 4" },
-                { src: "/assets/images/cab2.jpg", alt: "Gallery Image 5" },
-                { src: "/assets/images/mt.jpg", alt: "Gallery Image 6" },
-                { src: "/assets/images/sedd.jpg", alt: "Gallery Image 7" },
-                { src: "/assets/images/bush.jpg", alt: "Gallery Image 8" },
-                { src: "/assets/images/sim.jpg", alt: "Gallery Image 9" },
-                { src: "/assets/images/shop.jpg", alt: "Gallery Image 10" },
-                  { src: "/assets/images/farm.jpeg", alt: "Gallery Image 9" },
-                { src: "/assets/images/com.jpeg", alt: "Gallery Image 10" },
+                { src: "/assets/images/sedd.jpg", alt: "Community seed saving activity" },
+                { src: "/assets/images/about.jpg", alt: "Field training session" },
+                { src: "/assets/images/faq.jpg", alt: "Farmers learning together" },
+                { src: "/assets/images/landing.jpg", alt: "Rural landscape in focus" },
+                { src: "/assets/images/cab2.jpg", alt: "Community outreach event" },
+                { src: "/assets/images/mt.jpg", alt: "Agroecology demonstration plot" },
+                { src: "/assets/images/bush.jpg", alt: "Community nutrition project" },
+                { src: "/assets/images/sim.jpg", alt: "Youth-led field engagement" },
+                { src: "/assets/images/shop.jpg", alt: "Supportive local enterprise" },
+                { src: "/assets/images/farm.jpeg", alt: "Sustainable farming practice" },
+                { src: "/assets/images/com.jpeg", alt: "Community-led action" },
             ],
             showPopup: false,
             shownOnce: false,
@@ -49,14 +51,16 @@ export default {
         },
     },
     mounted() {
+        AOS.init({
+            duration: 1000,
+            once: true,
+        });
+
         setTimeout(this.showTweet, 5000);
 
         if (!window.twttr) {
             const twitterScript = document.createElement("script");
-            twitterScript.setAttribute(
-                "src",
-                "https://platform.twitter.com/widgets.js"
-            );
+            twitterScript.setAttribute("src", "https://platform.twitter.com/widgets.js");
             twitterScript.setAttribute("async", "");
             twitterScript.setAttribute("charset", "utf-8");
             document.head.appendChild(twitterScript);
@@ -76,234 +80,45 @@ export default {
 </script>
 
 <template>
-    <div class="main-content" :class="{ 'dark-theme-body': isDarkMode }">
-        <div class="blog-container"></div>
+    <div class="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(34,197,94,0.15),_transparent_28%),linear-gradient(135deg,_#f7fbf6_0%,_#eef8ee_100%)] pt-24">
+        <section class="relative overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/assets/images/gard.jpeg')"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0b2f12]/90 via-[#185126]/80 to-[#3a7f45]/60"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(255,255,255,0.18),_transparent_36%)]"></div>
 
-        <section
-            :class="{ 'dark-theme-events': isDarkMode }"
-            style="background-image: url('/assets/images/gard.jpeg')"
-            class="landing-section"
-        >
-            <div class="overlay"></div>
-            <div class="landing-content">
-                <h1>Our Gallery Page</h1>
-                <!-- <p style="font-weight: bold; color: red">
-                    "Leave No One Behind"
-                </p>-->
+            <div class="relative mx-auto flex min-h-[340px] max-w-7xl items-center px-6 py-24 lg:px-8">
+                <div class="max-w-4xl rounded-[2rem] border border-white/20 bg-white/10 p-8 shadow-2xl backdrop-blur-md" data-aos="fade-up">
+                    <p class="mb-4 inline-flex rounded-full border border-emerald-200/40 bg-emerald-100/20 px-4 py-2 text-sm font-semibold uppercase tracking-[0.35em] text-emerald-100">
+                        Photo stories
+                    </p>
+                    <h1 class="text-4xl font-bold leading-tight text-white sm:text-5xl">
+                        Moments from the field, the community, and the journey of restoration.
+                    </h1>
+                </div>
             </div>
         </section>
 
-        <section
-            class="main-content2"
-            :class="{ 'dark-theme-events': isDarkMode }"
-        >
-            <div class="container">
-                <div class="row g-4">
-                    <div
-                        v-for="(image, index) in images"
-                        :key="index"
-                        class="col-12 col-sm-6 col-md-4 col-lg-3 fade-in"
-                    >
-                        <div
-                            class="gallery-item"
-                            data-bs-toggle="modal"
-                            data-bs-target="#lightboxModal"
-                            @click="openModal(image.src)"
-                        >
-                            <img :src="image.src" :alt="image.alt" />
-                        </div>
+        <section class="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+            <div class="mb-8 rounded-[2rem] border border-emerald-100 bg-white/80 p-6 shadow-[0_20px_60px_rgba(17,24,39,0.06)] sm:flex sm:items-end sm:justify-between" data-aos="fade-up">
+                <div>
+                    <p class="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-700">Our gallery</p>
+                    <h2 class="mt-2 text-3xl font-semibold text-[#1f4d1f]">A visual record of impact and community action.</h2>
+                </div>
+                <p class="mt-3 max-w-2xl text-lg text-gray-600 sm:mt-0">
+                    Every image reflects a story of collaboration, biodiversity, and resilience in rural communities.
+                </p>
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                <div v-for="(image, index) in images" :key="index" class="group overflow-hidden rounded-[2rem] border border-emerald-100 bg-white shadow-[0_20px_60px_rgba(17,24,39,0.06)]" data-aos="fade-up">
+                    <div class="overflow-hidden">
+                        <img :src="image.src" :alt="image.alt" class="h-72 w-full object-cover transition duration-500 group-hover:scale-105" />
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-semibold text-[#235620] dark:text-emerald-200">{{ image.alt }}</h3>
                     </div>
                 </div>
             </div>
         </section>
     </div>
 </template>
-
-<style scoped>
-.container {
-    margin-bottom: 20px;
-}
-
-.landing-section {
-    position: relative;
-    background-size: cover;
-    background-position: center;
-    height: 25vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 30px;
-    margin-top: 80px;
-
-    animation: fadeIn 1.5s ease-in;
-}
-
-.overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.55);
-    z-index: 1;
-}
-
-.landing-content {
-    position: relative;
-    z-index: 2;
-    color: #fff;
-    padding-top: 10px;
-    text-align: center;
-}
-
-.landing-content h1 {
-    font-size: 40px;
-    font-weight: bold;
-    animation: slideDown 1s ease;
-}
-
-.tagline {
-    font-weight: bold;
-    font-size: 20px;
-    
-}
-
-body.dark-theme-body .main-content2 {
-    background-color: #222;
-    
-}
-
-.gallery h2 {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin-bottom: 30px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    
-}
-
-.gallery-item {
-    position: relative;
-    overflow: hidden;
-    border-radius: 12px;
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
-    cursor: pointer;
-}
-
-.gallery-item img {
-    width: 100%;
-    height: auto;
-    border-radius: 12px;
-    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
-}
-
-.gallery-item:hover {
-    transform: scale(1.05);
-    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
-}
-
-.gallery-item:hover img {
-    transform: scale(1.1);
-    opacity: 0.8;
-}
-
-.fade-in {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeIn 1s ease-in-out forwards;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.follow {
-    font-size: 22px;
-    text-align: center;
-    color: black;
-    margin-bottom: 10px;
-}
-.tweet-container {
-    position: fixed;
-    top: 15%;
-    right: -100%;
-    width: 320px;
-    max-width: 90%;
-    background-color: white;
-    padding: 12px;
-    border-radius: 12px 0 0 12px;
-    z-index: 1000;
-    transition: right 0.6s ease-in-out;
-    box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
-}
-
-.tweet-container.show {
-    right: 0;
-}
-
-.close-btn {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    
-    border: none;
-    color: white;
-    font-size: 20px;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 50%;
-    width: 36px;
-    height: 36px;
-    line-height: 36px;
-    text-align: center;
-    padding: 0;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    transition: all 0.2s ease-in-out;
-}
-
-.close-btn:hover {
-    background-color: white;
-    transform: scale(1.1);
-    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3);
-}
-
-.close-btn:active {
-    transform: scale(0.9);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-}
-
-@media (max-width: 600px) {
-    .tweet-container {
-        width: 90%;
-        right: -100%;
-        top: auto;
-        bottom: 20px;
-        padding-right: 30px;
-        border-radius: 10px;
-    }
-
-    .tweet-container.show {
-        right: 5%;
-    }
-}
-
-.blog-content {
-    padding: 20px;
-}
-
-.blog-content h1 {
-    color: #007bff;
-}
-
-.blog-content p {
-    line-height: 1.6;
-}
-</style>

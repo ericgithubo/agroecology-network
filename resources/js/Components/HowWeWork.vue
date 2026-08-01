@@ -1,3 +1,7 @@
+<script setup>
+import howWeWorkImage from "../../../public/assets/images/com.jpeg";
+</script>
+
 <template>
     <section class="how-we-work-section">
         <div class="container">
@@ -8,7 +12,7 @@
             <div class="content-grid">
                 <div class="image-block" data-aos="fade-right">
                     <img
-                        src="/public/assets/images/com.jpeg"
+                        :src="howWeWorkImage"
                         alt="Regenerative Agriculture"
                     />
                     <span class="image-tag">Community-Based</span>
@@ -188,7 +192,17 @@ p {
 }
 
 body.dark-theme-body p {
+    color: #f3f4f6;
+}
+
+body.dark-theme-body .image-tag {
+    background: rgba(22, 101, 52, 0.95);
     color: white;
+}
+
+body.dark-theme-body .icon-circle {
+    background: rgba(16, 185, 129, 0.16);
+    color: #bbf7d0;
 }
 
 @keyframes pulse {

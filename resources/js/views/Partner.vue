@@ -2,6 +2,7 @@
 import { onMounted } from "vue";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import partnerImage from "../../../public/assets/images/gard.jpeg";
 
 onMounted(() => {
     AOS.init({
@@ -15,7 +16,7 @@ onMounted(() => {
     <section class="volunteer-alt-section dark-theme" data-aos="slide-up">
         <div class="volunteer-img" data-aos="fade-right">
             <img
-                src="/public/assets/images/gard.jpeg"
+                :src="partnerImage"
                 alt="Volunteer Image"
                 class="rounded-lg shadow-lg"
             />

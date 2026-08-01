@@ -13,11 +13,26 @@ export default {
         HowWeWork,
         Where,
     },
-
     data() {
         return {
-            aosAnimation: "fade-right",
             isDarkMode: false,
+            focusAreas: [
+                {
+                    title: "Agroecology training",
+                    description:
+                        "We equip farmers with practical, climate-smart methods that restore soil health and strengthen household food security.",
+                },
+                {
+                    title: "Seed sovereignty",
+                    description:
+                        "We protect indigenous seed knowledge and encourage community-led seed saving that improves resilience.",
+                },
+                {
+                    title: "Community resilience",
+                    description:
+                        "We support women, youth, and families with tools that build livelihoods, dignity, and long-term sustainability.",
+                },
+            ],
         };
     },
     mounted() {
@@ -25,420 +40,133 @@ export default {
             duration: 1000,
             once: true,
         });
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    this.aosAnimation =
-                        entry.boundingClientRect.left > 0
-                            ? "fade-right"
-                            : "fade-left";
-                    entry.target.setAttribute("data-aos", this.aosAnimation);
-                    AOS.refresh();
-                    observer.unobserve(entry.target);
-                }
-            });
-        });
-
-        const section = document.querySelector(".christ-care-section");
-        if (section) {
-            observer.observe(section);
-        }
     },
 };
 </script>
+
 <template>
-    <div>
-        <section
-            :class="{ 'dark-theme-events': isDarkMode }"
-            style="background-image: url('/assets/images/gard.jpeg')"
-            class="landing-section"
-        >
-            <div class="overlay"></div>
-            <div class="landing-content">
-                <h1>About Us</h1>
+    <div class="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(34,197,94,0.15),_transparent_28%),linear-gradient(135deg,_#f7fbf6_0%,_#eef8ee_100%)] pt-24">
+        <section class="relative overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/assets/images/gard.jpeg')"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0b2f12]/90 via-[#185126]/80 to-[#3a7f45]/60"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(255,255,255,0.16),_transparent_38%)]"></div>
+
+            <div class="relative mx-auto flex min-h-[440px] max-w-7xl items-center px-6 py-24 lg:px-8">
+                <div class="max-w-4xl rounded-[2rem] border border-white/20 bg-white/10 p-8 shadow-2xl backdrop-blur-md" data-aos="fade-up">
+                    <p class="mb-4 inline-flex rounded-full border border-emerald-200/40 bg-emerald-100/20 px-4 py-2 text-sm font-semibold uppercase tracking-[0.35em] text-emerald-100">
+                        About our organization
+                    </p>
+                    <h1 class="text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+                        Building resilient rural food systems with agroecology at the center.
+                    </h1>
+                    <p class="mt-6 max-w-3xl text-lg leading-8 text-emerald-50/90">
+                        Rural Agroecology Network is a youth-led nonprofit working with communities across Karamoja to restore biodiversity, protect the environment, and strengthen food sovereignty.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <div class="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-emerald-50">
+                            Community-led action
+                        </div>
+                        <div class="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-emerald-50">
+                            Climate resilience
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="christ-care-section" :data-aos="aosAnimation">
-            <div class="ccc-text">
-                <h2>Rural Agroecology Network</h2>
-                <p class="ccc-paragraph">
-                    Rural Agroecology Network is a grassroots, Youth-Led
-                    nonprofit organization and a member of the Agroecology
-                    Coalition dedicated to promoting sustainable agriculture,
-                    environmental protection, and biodiversity conservation
-                    within the rural communities of...
-                </p>
-                <button
-                    type="button"
-                    class="btn-ccc"
-                    data-bs-toggle="modal"
-                    data-bs-target="#cccModal"
-                >
-                    Read More
-                </button>
-            </div>
-            <div class="ccc-image">
-                <img
-                    src="/public/assets/images/about.jpg"
-                    alt="Christ Care Clinic"
-                />
-            </div>
-        </section>
-
-        <div
-            class="modal fade"
-            id="cccModal"
-            tabindex="-1"
-            aria-labelledby="cccModalLabel"
-            aria-hidden="true"
-        >
-            <div class="modal-dialog modal-lg modal-dialog-centered">
-                <div
-                    class="modal-content"
-                    :class="{ 'dark-theme': isDarkMode }"
-                >
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="cccModalLabel">
-                            BACKGROUND OF THE ORGANIZATION
-                        </h5>
+        <section class="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+            <div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+                <div class="rounded-[2.25rem] border border-emerald-100 bg-white p-8 shadow-[0_20px_60px_rgba(17,24,39,0.06)]" data-aos="fade-right">
+                    <p class="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-700">Who we are</p>
+                    <h2 class="mt-4 text-3xl font-semibold text-[#1f4d1f]">We are rooted in community-led transformation.</h2>
+                    <p class="mt-5 text-lg leading-8 text-gray-700">
+                        Founded in response to environmental decline, food insecurity, and the loss of indigenous knowledge, our work brings together farmers, women, youth, and partners to restore landscapes and improve livelihoods through practical agroecological approaches.
+                    </p>
+                    <div class="mt-8 flex flex-wrap gap-3">
                         <button
                             type="button"
-                            class="btn-close"
-                            data-bs-dismiss="modal"
-                            aria-label="Close"
-                        ></button>
-                    </div>
-                    <div
-                        class="modal-body"
-                        :class="{ 'dark-theme': isDarkMode }"
-                        style="white-space: pre-line"
-                    >
-                        Rural Agroecology Network is a grassroots, Youth-Led
-                        nonprofit organization and a member of the Agroecology
-                        Coalition dedicated to promoting sustainable
-                        agriculture, environmental protection, and biodiversity
-                        conservation within the rural communities of Karamoja,
-                        Northeastern Uganda. It focuses on empowering local
-                        farmers through the adoption of best agroecological
-                        practices that enhance resilience, food Security, and
-                        Livelihoods.
-
-                        <h3 class="modal-h3">Our Story</h3>
-                        In 2022, the Rural Agroecology Network was born out of a
-                        pressing need to tackle widespread environmental
-                        destruction and heavy reliance on hybrid seeds by its
-                        rural communities. Initiated by 3 young people all below
-                        the age of 29 with a strong passion and desire to
-                        restore traditional agricultural practices that are in
-                        harmony with nature. The commitment was awakened by the
-                        urgent need to transform the Karamoja agricultural and
-                        environmental landscape. To address this, we have
-                        aligned ourselves with a core mission to promote
-                        sustainable agriculture, environmental protection, and
-                        biodiversity conservation in one of Uganda’s most
-                        vulnerable regions. Today, we stand with farmers to
-                        reclaim indigenous knowledge, conserve biodiversity, and
-                        foster community-driven climate solutions. For more than
-                        4 decades, Karamoja has been in the headlines for the
-                        highest food insecurity, malnutrition, and chronic
-                        poverty, worsened by the climate change crisis due to:
-
-                        <ul style="padding-top: 25px">
-                            <li>
-                                ▪ Prolonged dry spells which make traditional
-                                agriculture nearly impossible without
-                                innovation.
-                            </li>
-
-                            <li>
-                                ▪ High levels of food insecurity, where many
-                                households cannot access or afford nutritious
-                                meals, leaving more than 44% of its children
-                                below five years affected by chronic acute
-                                malnutrition.
-                            </li>
-
-                            <li>
-                                ▪ Environmental degradation, widespread
-                                deforestation fueled by commercial charcoal
-                                burning as a means of survival, including soil
-                                erosion and loss of indigenous biodiversity.
-                            </li>
-
-                            <li>
-                                ▪ Economic marginalization, especially for women
-                                and youth, who often lack opportunities for
-                                stable livelihoods. Since our start, we continue
-                                to mobilize local farmers, women’s groups, and
-                                youth to spearhead a movement rooted in
-                                agroecological and food systems transformation.
-                            </li>
-                        </ul>
-
-                        <h3 class="modal-h3">With these devastating crises, our work is building;</h3>
-
-                        <ul>
-                            <li>
-                                <span class="modal-span"
-                                    >1. Biodiversity Conservation: </span
-                                >We promote indigenous and climate-resilient
-                                crop varieties through community-led seed saving
-                                programs. This helps preserve traditional
-                                knowledge, ensures access to diverse seeds, and
-                                reduces dependence on hybrid seeds promoted in
-                                thought and not in reality for their high yields
-                                and fast maturity.
-                            </li>
-
-                            <li>
-                                <span class="modal-span"
-                                    >2. Environmental Conservation:</span
-                                >
-                                Our activities focus on restoring soil
-                                fertility, reforestation, and climate-smart
-                                farming practices that revitalize degraded lands
-                                and enhance water retention in Karamoja's harsh
-                                semi-arid climate.
-                            </li>
-
-                            <li>
-                                <span class="modal-span"
-                                    >3. Food Security and Livelihoods: </span
-                                >We provide hands-on training in composting,
-                                organic pest control, permaculture, and food
-                                safety. By empowering communities with
-                                practical, low-cost techniques, we improve crop
-                                yields and nutrition while enabling
-                                environmentally friendly income-generating
-                                activities.
-                            </li>
-                        </ul>
-                    </div>
-                    <div
-                        class="modal-footer"
-                        :class="{ 'dark-theme': isDarkMode }"
-                    >
-                        <button
-                            type="button"
-                            class="btn modal-btn"
-                            data-bs-dismiss="modal"
+                            class="rounded-full bg-[#235620] px-6 py-3 font-semibold text-white transition hover:bg-[#174117]"
+                            data-bs-toggle="modal"
+                            data-bs-target="#cccModal"
                         >
-                            Close
+                            Read our story
                         </button>
+                        <a href="/contact" class="rounded-full border border-[#235620] px-6 py-3 font-semibold text-[#235620] transition hover:bg-emerald-50">
+                            Connect with us
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2" data-aos="fade-left">
+                    <div class="rounded-[1.5rem] border border-emerald-100 bg-[#f3fff4] p-6 shadow-sm">
+                        <p class="text-4xl font-bold text-[#235620]">4+</p>
+                        <p class="mt-2 text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">years of action</p>
+                        <p class="mt-3 text-sm leading-6 text-gray-600">Supporting rural communities with practical, low-cost solutions.</p>
+                    </div>
+                    <div class="rounded-[1.5rem] border border-emerald-100 bg-[#f7fbff] p-6 shadow-sm">
+                        <p class="text-4xl font-bold text-[#235620]">100%</p>
+                        <p class="mt-2 text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">community-focused</p>
+                        <p class="mt-3 text-sm leading-6 text-gray-600">Designing our work around local knowledge and lived realities.</p>
+                    </div>
+                    <div class="rounded-[1.5rem] border border-emerald-100 bg-[#fffdf3] p-6 shadow-sm sm:col-span-2">
+                        <p class="text-4xl font-bold text-[#235620]">Karamoja</p>
+                        <p class="mt-2 text-sm font-semibold uppercase tracking-[0.25em] text-emerald-700">Our home region</p>
+                        <p class="mt-3 text-sm leading-6 text-gray-600">We work in some of Uganda’s most climate-stressed communities, helping families adapt and thrive.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mx-auto max-w-7xl px-6 pb-16 lg:px-8">
+            <div class="rounded-[2.25rem] border border-emerald-100 bg-gradient-to-br from-[#f3fff4] to-[#eef7ff] p-8 shadow-[0_20px_60px_rgba(17,24,39,0.06)]" data-aos="fade-up">
+                <div class="mb-8 max-w-2xl">
+                    <p class="text-sm font-semibold uppercase tracking-[0.3em] text-emerald-700">Our focus areas</p>
+                    <h3 class="mt-3 text-3xl font-semibold text-[#1f4d1f]">Practical pathways for climate resilience and food security.</h3>
+                </div>
+
+                <div class="grid gap-6 lg:grid-cols-3">
+                    <div v-for="area in focusAreas" :key="area.title" class="rounded-[1.5rem] border border-white/70 bg-white/80 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                        <h4 class="text-xl font-semibold text-[#235620]">{{ area.title }}</h4>
+                        <p class="mt-3 text-sm leading-7 text-gray-600">{{ area.description }}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="modal fade" id="cccModal" tabindex="-1" aria-labelledby="cccModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg-[#235620] text-white">
+                        <h5 class="modal-title" id="cccModalLabel">Background of the organization</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body whitespace-pre-line bg-[#f7fbf6] text-gray-700">
+                        Rural Agroecology Network is a grassroots, youth-led nonprofit and a member of the Agroecology Coalition. We work to promote sustainable agriculture, environmental protection, and biodiversity conservation in Karamoja, Northeastern Uganda.
+
+                        Our journey began in 2022 when a small group of young people chose to respond to worsening environmental degradation, food insecurity, and the loss of indigenous agricultural knowledge. Today, we stand with farmers, women, and youth to reclaim traditional practices, protect biodiversity, and build climate-resilient food systems.
+
+                        Our work focuses on three priorities:
+                        • Biodiversity conservation and seed sovereignty
+                        • Environmental restoration and climate-smart farming
+                        • Food security, nutrition, and livelihood resilience
+                    </div>
+                    <div class="modal-footer bg-white">
+                        <button type="button" class="rounded-full bg-[#235620] px-5 py-2 text-white" data-bs-dismiss="modal">Close</button>
                     </div>
                 </div>
             </div>
         </div>
 
         <Where />
-        <kk />
         <Services />
         <HowWeWork />
     </div>
 </template>
+
 <style scoped>
-.modal-header {
-    background-color: #235620;
-    color: white;
-    text-align: center;
-}
-
 .modal-body {
-    background-color: #ecfdf5;
-    font-size: 18px;
-}
-
-body.dark-theme-body .modal-body {
-    background-color: #222;
-    color: white;
-}
-
-.modal-h3 {
-    color: #235620;
-    font-weight: bold;
-    font-size: 30px;
-    padding-top: 20px;
-}
-
-.modal-span {
-    color: #235620;
-    font-weight: bold;
-    font-size: 20px;
-}
-
-.modal-btn {
-    background-color: #235620;
-    color: white;
-}
-
-.christ-care-section {
-    max-width: 1100px;
-    margin: 60px auto;
-    padding: 20px;
-    display: flex;
-    align-items: center;
-    gap: 40px;
-    flex-wrap: wrap;
-}
-
-.ccc-text {
-    flex: 1 1 450px;
-    color: #1a1a1a;
-    padding: 20px;
-}
-
-.ccc-text h2 {
-    font-size: 30px;
-    font-weight: bold;
-    margin-bottom: 1rem;
-    color: #235620;
-    letter-spacing: 0.05em;
-}
-
-body.dark-theme-body .ccc-text h2 {
-    color: white;
-}
-
-.ccc-paragraph {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    color: black;
-    margin-bottom: 2rem;
-    max-height: 140px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-body.dark-theme-body .ccc-paragraph {
-    color: white;
-}
-.btn-ccc {
-    border: 1px solid white;
-    background-color: #235620;
-
-    font-weight: 600;
-    padding: 12px 36px;
-    font-size: 1.1rem;
-    border-radius: 6px;
-    color: white;
-    transition: background 0.3s ease;
-    cursor: pointer;
-}
-
-body.dark-theme-body .btn-ccc {
-    background-color: #222;
-    color: white;
-    border: 1px solid #235620;
-}
-
-.btn-ccc:hover,
-.btn-ccc:focus {
-    background-color: white;
-    border: 1px solid #235620;
-    color: #235620;
-    outline: none;
-}
-
-body.dark-theme-body .btn-ccc:hover {
-    background: linear-gradient(45deg, white, white);
-    color: #235620;
-}
-
-.ccc-image {
-    flex: 1 1 450px;
-    overflow: hidden;
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
-    max-height: 350px;
-}
-
-.ccc-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-    border-radius: 16px;
-}
-
-.ccc-image:hover img {
-    transform: scale(1.05);
-}
-
-@media (max-width: 768px) {
-    .christ-care-section {
-        flex-direction: column-reverse;
-        text-align: center;
-    }
-
-    .ccc-text,
-    .ccc-image {
-        flex: 1 1 100%;
-    }
-
-    .ccc-text h2 {
-        font-size: 2rem;
-    }
-
-    .ccc-image {
-        max-height: 250px;
-    }
-}
-
-.landing-section {
-    position: relative;
-    background-size: cover;
-    background-position: center;
-    height: 25vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 30px;
-    margin-top: 80px;
-
-    animation: fadeIn 1.5s ease-in;
-}
-
-.overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.55);
-    z-index: 1;
-}
-
-.landing-content {
-    position: relative;
-    z-index: 2;
-    color: #fff;
-    padding-top: 10px;
-    text-align: center;
-}
-
-.landing-content h1 {
-    font-size: 40px;
-    font-weight: bold;
-    animation: slideDown 1s ease;
-}
-
-.tagline {
-    font-weight: bold;
-    font-size: 20px;
-    
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    font-size: 1rem;
+    line-height: 1.8;
 }
 </style>

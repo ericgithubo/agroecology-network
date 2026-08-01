@@ -1,343 +1,162 @@
 <script setup>
-import { ref } from "vue";
+import footerLogo from "../../../public/assets/images/ran2.jpg";
 
-const isDarkMode = ref(false);
+const socialLinks = [
+    { href: "https://www.facebook.com/share/1AXvp1sHM1/", icon: "fab fa-facebook-f" },
+    { href: "https://www.youtube.com/@RuralAgroecologyNetwork", icon: "fab fa-youtube" },
+    { href: "https://www.linkedin.com/company/rural-agroecology-network/", icon: "fab fa-linkedin-in" },
+    { href: "https://x.com/RuralAgroNet?t=2H8Iq0QbfPWcgZWlQxnYdA&s=09", icon: "fab fa-x-twitter" },
+    { href: "https://www.instagram.com/rural.agroecology.network?igsh=YzljYTk1ODg3Zg==", icon: "fab fa-instagram" },
+];
 </script>
 
 <template>
-    <footer
-        class="footer-custom text-light"
-        :class="{ 'dark-theme': isDarkMode }"
-    >
-        <div class="container">
-            <div class="row text-md-start text-center">
-                <div class="col-md-4 mb-4">
-                    <img
-                        src="/public/assets/images/ran2.jpg"
-                        alt="Logo"
-                        class="footer-logo"
-                    />
+    <footer class="footer-custom">
+        <div class="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+            <div class="mb-10 rounded-[2rem] border border-white/10 bg-white/10 p-6 backdrop-blur-sm">
+                <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div>
+                        <p class="text-sm font-semibold uppercase tracking-[0.35em] text-emerald-200">Community-led transformation</p>
+                        <h5 class="mt-2 text-2xl font-semibold text-white">Resilient farms, restored ecosystems, and stronger rural futures.</h5>
+                    </div>
+                    <router-link to="/donate" class="rounded-full bg-white px-5 py-3 text-sm font-semibold text-emerald-900 transition hover:bg-emerald-100">Support our work</router-link>
+                </div>
+            </div>
+            <div class="grid gap-10 lg:grid-cols-[1.2fr_0.7fr_0.7fr_1fr]">
+                <div>
+                    <img :src="footerLogo" alt="Logo" class="footer-logo" />
                     <h6 class="text-uppercase">Rural Agroecological Network</h6>
-                    <p>"Building Rural Resiliance"</p>
-                    <h5>Follow us</h5>
-                    <div class="social-icons d-flex mt-3">
-                        <a href="https://www.facebook.com/share/1AXvp1sHM1/"
-                            ><i class="fab fa-facebook-f"></i
-                        ></a>
-                        <a href="https://www.youtube.com/@RuralAgroecologyNetwork"
-                            ><i class="fab fa-youtube"></i
-                        ></a>
-                        <a href="https://www.linkedin.com/company/rural-agroecology-network/"
-                            ><i class="fab fa-linkedin-in"></i
-                        ></a>
-                        <a href="https://x.com/RuralAgroNet?t=2H8Iq0QbfPWcgZWlQxnYdA&s=09"
-                            ><i class="fab fa-x-twitter"></i
-                        ></a>
-
-                        <a href="https://www.instagram.com/rural.agroecology.network?igsh=YzljYTk1ODg3Zg=="
-                            ><i class="fab fa-instagram"></i
-                        ></a>
+                    <p class="mt-3 text-sm leading-7 text-slate-300">Building resilient rural futures through agroecology, biodiversity restoration, and community-led action.</p>
+                    <h5 class="mt-6 text-lg font-semibold">Follow us</h5>
+                    <div class="mt-4 flex flex-wrap gap-3">
+                        <a v-for="link in socialLinks" :key="link.href" :href="link.href" target="_blank" rel="noopener noreferrer" class="social-icon">
+                            <i :class="link.icon"></i>
+                        </a>
                     </div>
                 </div>
 
-                <div class="col-md-2 mb-4">
-                    <h6>Quick Links</h6>
-                    <p><a href="#">Home</a></p>
-                    <p><a href="#">Resources</a></p>
-                    <p><a href="#">Gallery</a></p>
-                    <p><a href="#">Blogs/News</a></p>
-                    <p><a href="#">Our Team</a></p>
-                    <p><a href="#">Contact-us</a></p>
+                <div>
+                    <h6>Quick links</h6>
+                    <ul class="mt-4 space-y-2 text-sm text-slate-300">
+                        <li><router-link to="/">Home</router-link></li>
+                        <li><router-link to="/About-us">About us</router-link></li>
+                        <li><router-link to="/our-gallery">Gallery</router-link></li>
+                        <li><router-link to="/blogs">Blogs/News</router-link></li>
+                    </ul>
                 </div>
 
-                <div class="col-md-3 mb-4">
-                    <h6>Top Programs</h6>
-                    <p><a href="#">Biodiversity Conservation</a></p>
-                    <p><a href="#">Communit Empowerment</a></p>
-                    <p><a href="#">Our mission and vision</a></p>
+                <div>
+                    <h6>Programs</h6>
+                    <ul class="mt-4 space-y-2 text-sm text-slate-300">
+                        <li>Biodiversity conservation</li>
+                        <li>Community empowerment</li>
+                        <li>Food security and resilience</li>
+                    </ul>
                 </div>
 
-                <div class="col-md-3 mb-4">
+                <div>
                     <h6>Contact</h6>
-                    <p><i class="fas fa-map-marker-alt me-2"></i>Kawang Village, Alerek Town Council, P.0 Box 870168, Kotido, Uganda</p>
-                    <p>
-                        <i class="fas fa-envelope me-2"></i
-                        >info@ruralagronet.org
-                    </p>
-                    <p><i class="fas fa-phone me-2"></i>+256790901562</p>
-                    <div class="button-group">
-                        
-                        <router-link to="/contact-us" id="one" class="download-btn">Partner with us</router-link>
-                        
-
-
-                        <router-link to="/donate" id="two" class="story-btn"
-                            >Donate to support</router-link
-                        >
+                    <p class="mt-4 text-sm leading-7 text-slate-300"><i class="fas fa-map-marker-alt me-2"></i>Kawang Village, Alerek Town Council, Kotido, Uganda</p>
+                    <p class="mt-2 text-sm text-slate-300"><i class="fas fa-envelope me-2"></i>info@ruralagronet.org</p>
+                    <p class="mt-2 text-sm text-slate-300"><i class="fas fa-phone me-2"></i>+256 776 270 899</p>
+                    <div class="mt-6 flex flex-col gap-3">
+                        <router-link to="/contact-us" class="rounded-full border border-white/20 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-white/10">Partner with us</router-link>
+                        <router-link to="/donate" class="rounded-full bg-white px-4 py-3 text-center text-sm font-semibold text-emerald-900 transition hover:bg-emerald-100">Donate to support</router-link>
                     </div>
                 </div>
             </div>
 
-            
-
-            <div class="footer-bottom text-center mt-4">
-                <p class="mb-0">
-                    &copy; 2025 Rural Agroecological Network. All Rights
-                    Reserved. <br />Developed by
-                    <a
-                        href="https://www.cotiafrica.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        >CodeToInnovate Africa</a
-                    >
-                </p>
+            <div class="mt-10 border-t border-white/10 pt-6 text-center text-sm text-slate-400">
+                <p>&copy; 2025 Rural Agroecological Network. All rights reserved.</p>
+                <p class="mt-2">Crafted with care for communities, ecosystems, and lasting rural impact.</p>
+                <p class="mt-2">Developed by <a href="https://www.cotiafrica.com" target="_blank" rel="noopener noreferrer" class="text-emerald-300">CodeToInnovate Africa</a></p>
             </div>
         </div>
 
-         <div
-                    class="fixed-bottom-right"
-                    style="margin-bottom: 70px; right: 20px"
-                >
-                    <a
-                        class="twitter-dm-button w3-btn w3-green floating-icon"
-                        href="https://wa.me/256790901562"
-                    >
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
-                </div>
-
-                <div
-                    class="fixed-bottom-right"
-                    style="bottom: 80px; right: 80px; margin-bottom: 10px"
-                >
-                
-                    <a
-                        class="twitter-dm-button w3-btn w3-black floating-icon"
-                        href="https://x.com/RuralAgroNet?t=2H8Iq0QbfPWcgZWlQxnYdA&s=09"
-                    >
-                        <i class="fab fa-x-twitter"></i>
-                    </a>
-                
-                </div>
+        <a href="https://wa.me/0776270899" class="floating-action whatsapp" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://x.com/RuralAgroNet?t=2H8Iq0QbfPWcgZWlQxnYdA&s=09" class="floating-action x" aria-label="X">
+            <i class="fab fa-x-twitter"></i>
+        </a>
     </footer>
 </template>
 
 <style scoped>
 .footer-custom {
-    background-color: #1a321a;
-    color: #eee;
-    padding-top: 60px;
-    padding-bottom: 30px;
-}
-
-body.dark-theme-body .footer-custom {
-    background-color: #222;
-
-    border-top: 1px solid #235620;
-}
-
-.footer-custom h6 {
-    color: #fff;
-    font-weight: 600;
     position: relative;
-    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #0f2413 0%, #16381d 100%);
+    color: #f8fafc;
+    overflow: hidden;
 }
 
-.footer-custom h6::after {
+.footer-custom::before {
     content: "";
-    width: 40px;
-    height: 2px;
-    background: white;
-    display: block;
-    margin-top: 8px;
-}
-
-body.dark-theme-body .footer-custom h6::after {
-    content: "";
-    width: 40px;
-    height: 2px;
-    background: #235620;
-    display: block;
-    margin-top: 8px;
-}
-
-.footer-custom a {
-    color: white;
-    text-decoration: none;
-}
-
-.footer-custom a:hover {
-    color: #0d6efd;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(74, 222, 128, 0.16), transparent 30%);
+    pointer-events: none;
 }
 
 .footer-logo {
-    max-width: 70px;
-    margin-bottom: 15px;
-    border-radius: 50px;
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 999px;
+    border: 2px solid rgba(255,255,255,0.2);
 }
 
-.social-icons a {
-    color: white;
-    font-size: 1.2rem;
-    margin-right: 15px;
-    transition: color 0.3s ease;
-}
-
-body.dark-theme-body .social-icons a {
-    color: white;
-}
-
-.social-icons a:hover {
-    color: #0d6efd;
-}
-
-body.dark-theme-body .social-icons a:hover {
-    color: white;
-}
-
-.footer-bottom {
-    border-top: 1px solid white;
-    margin-top: 30px;
-    padding-top: 15px;
-    font-size: 0.9rem;
-}
-
-@media (max-width: 576px) {
-    .footer-custom {
-        text-align: center;
-    }
-
-    .footer-logo {
-        display: block;
-        margin-left: auto;
-        margin-right: auto;
-        margin-bottom: 15px;
-    }
-
-    .social-icons {
-        justify-content: center !important;
-    }
-
-    .footer-custom h6::after {
-        margin-left: auto;
-        margin-right: auto;
-    }
-}
-
-.button-group {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    width: 100%;
-    max-width: 400px;
-    margin: 0 auto;
-    padding: 1rem;
-}
-
-.button-group a {
-    display: block;
-    width: 100%;
-    text-decoration: none;
-    padding: 14px 28px;
-    border-radius: 5px;
-    font-weight: bold;
-    font-size: 1.1em;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    text-align: center;
-}
-
-#one {
-    color: white;
-}
-
-#one:hover {
-    color: #235620;
-    font-weight: bold;
-}
-
-.download-btn {
-    border: 2px solid white;
-    color: black;
-}
-
-body.dark-theme-body .download-btn {
-    border: 2px solid #235620;
-}
-
-.download-btn:hover {
-    background-color: white;
-    color: #235620;
-    transform: translateY(-2px);
-}
-
-#two {
-    color: #235620;
-}
-
-.story-btn {
-    background-color: white;
-    color: #fff;
-}
-
-body.dark-theme-body .story-btn {
-    background-color: #235620;
-    color: white;
-}
-
-body.dark-theme-body #two {
-    color: white;
-}
-
-.story-btn:hover {
-    background-color: white;
-    transform: translateY(-2px);
-}
-
-@media (max-width: 600px) {
-    .button-group {
-        padding: 0.5rem;
-    }
-
-    .button-group a {
-        font-size: 1em;
-        padding: 12px 24px;
-    }
-}
-
-.fixed-bottom-right {
-    position: fixed;
-    bottom: 15px;
-    right: 15px;
-    z-index: 1000;
-}
-
-.floating-icon {
-    display: flex;
-    justify-content: center;
+.social-icon {
+    display: inline-flex;
     align-items: center;
-    border-radius: 50px;
-    width: 40px;
-    height: 40px;
-    font-size: 20px;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
     color: white;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.social-icon:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.18);
+}
+
+.floating-action {
+    position: fixed;
+    right: 20px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 999px;
+    color: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     text-decoration: none;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
 }
 
-.w3-btn {
-    padding: 8px 16px;
-    border: none;
-    cursor: pointer;
-    display: inline-block;
-    text-align: center;
-    background-color: transparent;
+.whatsapp {
+    bottom: 24px;
+    background: #25d366;
 }
 
-.w3-green {
-    background-color: #4caf50 !important;
+.x {
+    bottom: 90px;
+    background: #0f172a;
 }
 
-.w3-black {
-    background-color: #000 !important;
+@media (max-width: 640px) {
+    .floating-action {
+        right: 12px;
+        width: 48px;
+        height: 48px;
+    }
+
+    .x {
+        bottom: 76px;
+    }
 }
 </style>

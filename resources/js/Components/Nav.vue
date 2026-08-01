@@ -1,4 +1,6 @@
 <script>
+import navLogo from "../../../public/assets/images/ran2.jpg";
+
 export default {
     name: "App",
     data() {
@@ -42,7 +44,7 @@ export default {
 <template>
     <header class="header" :class="{ 'dark-theme-header': isDarkMode }">
         <a class="navbar-brand logo" href="#" :class="{ 'dark-theme-logo': isDarkMode }">
-            <img src="/public/assets/images/ran2.jpg" alt="Logo" class="logo" />
+            <img :src="navLogo" alt="Logo" class="logo" />
             <span class="brand-copy">
                 <strong>Rural Agroecological Network</strong>
                 <small>Community-led climate and food action</small>

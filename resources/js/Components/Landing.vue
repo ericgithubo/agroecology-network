@@ -1,361 +1,56 @@
 <template>
-    <div :class="['landing-container', { 'dark-theme': isDarkTheme }]">
-        <div class="main-content">
-            <div class="text-section" ref="textSection">
-                <h1>
-                    Rural Agroecology<br />
-                    Network
-                </h1>
-                <p>“Building Rural Resilience”</p>
-                <div class="button-group">
-                    <!--
-                    <a href="#" class="download-btn">Donate to us</a>
-                    <a href="#" class="download-btn">❤️ Donate to us</a>
-                -->
-                    <router-link to="/donate" class="download-btn">
-                        <i
-                            style="font-size: 20px"
-                            class="fas fa-heart green-heart"
-                        ></i>
-                        Donate to us
-                    </router-link>
+    <section class="relative isolate overflow-hidden bg-emerald-950 text-white">
+        <div class="absolute inset-0">
+            <img :src="landingHero" alt="Rural farming landscape" class="h-full w-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-br from-slate-950/90 via-emerald-950/80 to-emerald-700/60"></div>
+        </div>
 
-                    <a href="#" class="story-btn">Watch Our Story</a>
+        <div class="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 py-24 lg:px-8">
+            <div class="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+                <div class="max-w-2xl">
+                    <p class="mb-4 inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.3em] text-emerald-100 backdrop-blur">
+                        Rural Agroecology Network
+                    </p>
+                    <h1 class="text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">
+                        Cultivating resilient rural futures with agroecology.
+                    </h1>
+                    <p class="mt-6 text-lg leading-8 text-emerald-50/90 sm:text-xl">
+                        We strengthen families, restore ecosystems, and promote sustainable food systems through practical training, community leadership, and environmental stewardship.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap gap-4">
+                        <router-link to="/donate" class="rounded-full bg-white px-6 py-3 font-semibold text-emerald-900 transition hover:-translate-y-1 hover:bg-emerald-100">
+                            Donate to support
+                        </router-link>
+                        <a href="#focus" class="rounded-full border border-white/40 px-6 py-3 font-semibold text-white transition hover:-translate-y-1 hover:bg-white/10">
+                            Explore our work
+                        </a>
+                    </div>
+
+                    <div class="mt-8 grid gap-3 sm:grid-cols-2">
+                        <div v-for="(achievement, index) in achievements" :key="index" class="rounded-2xl border border-white/15 bg-white/10 px-4 py-4 backdrop-blur-sm">
+                            <p class="text-2xl font-bold text-white">{{ achievement.value }}</p>
+                            <p class="mt-1 text-sm text-emerald-100">{{ achievement.text }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-[2rem] border border-white/20 bg-white/10 p-3 shadow-2xl backdrop-blur-xl">
+                    <img :src="communityFarmers" alt="Community farmers in the field" class="h-[420px] w-full rounded-[1.5rem] object-cover sm:h-[500px]" />
                 </div>
             </div>
-            <div class="image-sec" ref="imageSection">
-                <img
-                    src="/public/assets/images/bush.jpg"
-                    alt="Farmers Market"
-                />
-            </div>
         </div>
-
-        <div class="achievements-cards-inline">
-            <div
-                class="achievement-card"
-                v-for="(achievement, index) in achievements"
-                :key="index"
-                :ref="(el) => (achievementRefs[index] = el)"
-            >
-                <i :class="[achievement.icon, 'icon']"></i>
-                <h3>{{ achievement.value }}</h3>
-                <p>{{ achievement.text }}</p>
-            </div>
-        </div>
-    </div>
+    </section>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from "vue";
-
-const isDarkTheme = ref(true);
-
-const textSection = ref(null);
-const imageSection = ref(null);
-const achievementRefs = ref([]);
+import landingHero from "../../../public/assets/images/landing.jpg";
+import communityFarmers from "../../../public/assets/images/bush.jpg";
 
 const achievements = [
-    { icon: "fas fa-users", value: "5000+", text: "Farmers Trained" },
-    {
-        icon: "fas fa-tree",
-        value: "12000+",
-        text: "Indigenous Trees Regenerated",
-    },
-    { icon: "fas fa-comments", value: "50+", text: "Dialogue Sessions Held" },
-    {
-        icon: "fas fa-hand-holding-heart",
-        value: "15000+",
-        text: "Farming Households Supported",
-    },
+    { value: "5,000+", text: "Farmers trained" },
+    { value: "12,000+", text: "Indigenous trees revived" },
+    { value: "50+", text: "Dialogue sessions held" },
+    { value: "15,000+", text: "Households supported" },
 ];
-
-const observer = ref(null);
-
-const animateOnScroll = () => {
-    observer.value = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("fade-in");
-                } else {
-                    entry.target.classList.remove("fade-in");
-                }
-            });
-        },
-        { threshold: 0.1 }
-    );
-
-    if (textSection.value) observer.value.observe(textSection.value);
-    if (imageSection.value) observer.value.observe(imageSection.value);
-    achievementRefs.value.forEach((card) => {
-        if (card) observer.value.observe(card);
-    });
-};
-
-onMounted(() => {
-    animateOnScroll();
-});
-
-onUnmounted(() => {
-    if (observer.value) {
-        observer.value.disconnect();
-    }
-});
 </script>
-
-<style scoped>
-.fade-in {
-    opacity: 1 !important;
-    transform: translateY(0) !important;
-}
-
-.text-section,
-.image-sec,
-.achievement-card {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.landing-container {
-    display: flex;
-    background-color: #235620;
-    color: white;
-    margin-top: 91px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 60px 10%;
-    min-height: 65vh;
-    box-sizing: border-box;
-    position: relative;
-    flex-wrap: wrap;
-}
-
-.main-content {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    margin-bottom: 40px;
-}
-
-.text-section {
-    flex: 1;
-    padding-right: 40px;
-}
-
-.text-section h1 {
-    font-size: 55px;
-    font-weight: bolder;
-    margin-bottom: 20px;
-}
-
-.text-section p {
-    font-size: 30px;
-    font-weight: bold;
-    margin-bottom: 30px;
-}
-
-.button-group {
-    display: flex;
-    gap: 15px;
-}
-
-.button-group a {
-    text-decoration: none;
-    padding: 14px 28px;
-    border-radius: 5px;
-    font-weight: bold;
-    font-size: 1.1em;
-    transition: background-color 0.3s ease;
-}
-
-.download-btn {
-    background-color: #fff;
-    color: #235620;
-    font-weight: bold;
-}
-
-.download-btn:hover {
-    border: 2px solid white;
-    background-color: #235620;
-    color: white;
-}
-
-.story-btn {
-    border: 2px solid white;
-    color: #fff;
-}
-
-.story-btn:hover {
-    background-color: white;
-    color: #235620;
-}
-
-.image-sec {
-    flex: 1;
-    text-align: center;
-    max-width: 60%;
-    border-radius: 95px;
-}
-
-.image-sec img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 5px;
-    display: block;
-    margin: 0 auto;
-}
-
-.achievements-cards-inline {
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 30px;
-}
-
-.achievement-card {
-    background: #c9dec7;
-    color: #235620;
-    padding: 8px;
-    border-radius: 5px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-    flex: 0 0 auto;
-    width: 140px;
-    height: 110px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    text-align: center;
-}
-
-.achievement-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-}
-
-.achievement-card .icon {
-    font-size: 1.6em;
-    margin-bottom: 3px;
-    color: #235620;
-}
-
-.achievement-card h3 {
-    font-size: 1.1em;
-    margin-bottom: 2px;
-    font-weight: bolder;
-    color: black;
-}
-
-.achievement-card p {
-    font-size: 0.8em;
-    line-height: 1.1;
-    color: #235620;
-}
-
-@media (max-width: 992px) {
-    .main-content {
-        flex-direction: column;
-        margin-bottom: 30px;
-    }
-
-    .text-section {
-        padding-right: 0;
-        margin-bottom: 30px;
-        text-align: center;
-    }
-
-    .button-group {
-        justify-content: center;
-    }
-
-    .image-sec {
-        order: -1;
-        margin-bottom: 30px;
-        max-width: 80%;
-        width: 100%;
-    }
-
-    .image-sec img {
-        max-width: 100%;
-        height: auto;
-        border-radius: 10px;
-    }
-
-    .achievements-cards-inline {
-        margin-top: 20px;
-    }
-
-    .achievement-card {
-        width: calc(50% - 10px);
-        height: 100px;
-        flex-grow: 0;
-        flex-shrink: 0;
-        max-width: 200px;
-    }
-}
-
-@media (max-width: 576px) {
-    .landing-container {
-        padding: 20px 5%;
-        min-height: auto;
-    }
-
-    .text-section h1 {
-        font-size: 2.2em;
-    }
-
-    .text-section p {
-        font-size: 1.2em;
-    }
-
-    .image-sec {
-        max-width: 95%;
-        width: 100%;
-        margin-bottom: 20px;
-        border-radius: 50px;
-    }
-
-    .image-sec img {
-        width: 100%;
-        height: auto;
-        max-height: 280px;
-        object-fit: contain;
-        border-radius: 10px;
-    }
-
-    .achievements-cards-inline {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-        justify-items: center;
-    }
-
-    .achievement-card {
-        width: 100%;
-        max-width: 160px;
-        height: 90px;
-        padding: 6px;
-        font-size: 0.9em;
-    }
-
-    .achievement-card .icon {
-        font-size: 1.3em;
-    }
-
-    .achievement-card h3 {
-        font-size: 1em;
-    }
-
-    .achievement-card p {
-        font-size: 0.75em;
-    }
-}
-</style>
