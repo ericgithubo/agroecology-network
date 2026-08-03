@@ -5,64 +5,103 @@ namespace App\Http\Controllers;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AdminController extends Controller
 {
+    /**
+     * Display the admin login page.
+     */
     public function showLogin()
     {
+        if (Auth::check()) {
+            return redirect()->route('admin.dashboard');
+        }
+
         return view('admin.login');
     }
 
+    /**
+     * Handle admin login.
+     */
     public function login(Request $request)
     {
-        $credentials = $request->only('email', 'password');
+        $credentials = $request->validate([
+            'email'    => ['required', 'email'],
+            'password' => ['required'],
+        ]);
 
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
-            return redirect()->intended('/admin/dashboard');
+        if (!Auth::attempt($credentials, $request->boolean('remember'))) {
+
+            return back()
+                ->withErrors([
+                    'email' => 'Invalid email or password.',
+                ])
+                ->onlyInput('email');
         }
 
-        return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
-        ])->onlyInput('email');
+        $request->session()->regenerate();
+
+        return redirect()->route('admin.dashboard');
     }
 
+    /**
+     * Admin dashboard.
+     */
     public function dashboard()
     {
-        $posts = Post::latest()->get();
-        return view('admin.dashboard', compact('posts'));
+        return view('admin.dashboard', [
+
+            'posts' => Post::latest()->take(5)->get(),
+
+            'totalPosts' => Post::count(),
+
+            'publishedPosts' => Post::where('status', 'published')->count(),
+
+            'draftPosts' => Post::where('status', 'draft')->count(),
+
+        ]);
     }
 
-    public function storePost(Request $request)
+    /**
+     * Logout administrator.
+     */
+    public function logout(Request $request)
     {
-        $request->validate([
-            'title' => 'required|string|max:255',
-            'body' => 'required|string',
-        ]);
+        Auth::logout();
 
-        Post::create([
-            'user_id' => Auth::id(),
-            'title' => $request->title,
-            'body' => $request->body,
-        ]);
+        $request->session()->invalidate();
 
-        return redirect('/admin/dashboard')->with('success', 'Post created successfully.');
+        $request->session()->regenerateToken();
+
+        return redirect()->route('admin.login');
     }
 
+    /**
+     * Create the default administrator.
+     */
     public function createAdminUser()
     {
         if (User::where('email', 'admin@ruralagronet.org')->exists()) {
-            return redirect('/admin/login');
+
+            return redirect()
+                ->route('admin.login')
+                ->with('success', 'Administrator already exists.');
         }
 
         User::create([
+
             'name' => 'Admin User',
+
             'email' => 'admin@ruralagronet.org',
+
             'password' => Hash::make('Admin123!'),
+
         ]);
 
-        return redirect('/admin/login');
+        return redirect()
+            ->route('admin.login')
+            ->with('success', 'Administrator created successfully.');
     }
 }

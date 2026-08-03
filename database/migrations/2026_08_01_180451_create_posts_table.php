@@ -12,10 +12,44 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('posts', function (Blueprint $table) {
+
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+
+            // Author
+            $table->foreignId('user_id')
+                ->constrained()
+                ->cascadeOnDelete();
+
+            // Main content
             $table->string('title');
-            $table->text('body');
+            $table->string('slug')->unique();
+
+            $table->text('excerpt')->nullable();
+
+            $table->longText('body');
+
+            // Featured image
+            $table->string('featured_image')->nullable();
+
+            // Category
+            $table->enum('category', [
+                'News',
+                'Blog',
+                'Research',
+                'Success Story',
+                'Publication',
+                'Training',
+            ])->default('News');
+
+            // Status
+            $table->enum('status', [
+                'draft',
+                'published',
+            ])->default('draft');
+
+            // Publish date
+            $table->timestamp('published_at')->nullable();
+
             $table->timestamps();
         });
     }
