@@ -1,5 +1,5 @@
 <script>
-import navLogo from "../../../public/assets/images/ran2.jpg";
+const navLogo = "/assets/images/ran.png";
 
 export default {
     name: "App",
@@ -122,37 +122,54 @@ body.dark-theme-body {
 .navbar-brand.logo {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.8rem;
     text-decoration: none;
+    padding: 0.25rem 0.7rem 0.25rem 0.25rem;
+    border-radius: 999px;
+    background: rgba(15, 93, 54, 0.06);
+    border: 1px solid rgba(15, 93, 54, 0.12);
+    transition: all 0.2s ease;
+}
+
+.navbar-brand.logo:hover {
+    background: rgba(15, 93, 54, 0.1);
+    transform: translateY(-1px);
 }
 
 .brand-copy {
     display: flex;
     flex-direction: column;
-    gap: 0.1rem;
+    gap: 0.12rem;
+    min-width: 0;
 }
 
 .brand-copy strong {
     color: #14532d;
     font-size: 0.95rem;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.01em;
+    white-space: nowrap;
 }
 
 .brand-copy small {
     color: #4b5563;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.18em;
+    white-space: nowrap;
 }
 
 .logo {
-    width: 52px;
-    height: 52px;
-    object-fit: cover;
-    border-radius: 999px;
-    border: 2px solid #dbe7dc;
-    box-shadow: 0 8px 18px rgba(22, 101, 52, 0.12);
+    width: 90px;
+    height: auto;
+    min-width: 90px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    padding: 6px;
+    display: block;
 }
 
 .navbar {

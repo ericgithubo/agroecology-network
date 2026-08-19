@@ -1,5 +1,5 @@
 <script setup>
-import footerLogo from "../../../public/assets/images/ran2.jpg";
+const footerLogo = "/assets/images/ran.png";
 
 const socialLinks = [
     { href: "https://www.facebook.com/share/1AXvp1sHM1/", icon: "fab fa-facebook-f" },
@@ -67,7 +67,7 @@ const socialLinks = [
             </div>
 
             <div class="mt-10 border-t border-white/10 pt-6 text-center text-sm text-slate-400">
-                <p>&copy; 2025 Rural Agroecological Network. All rights reserved.</p>
+                <p>&copy; 2026 Rural Agroecological Network. All rights reserved.</p>
                 <p class="mt-2">Crafted with care for communities, ecosystems, and lasting rural impact.</p>
                 <p class="mt-2">Developed by <a href="https://www.cotiafrica.com" target="_blank" rel="noopener noreferrer" class="text-emerald-300">CodeToInnovate Africa</a></p>
             </div>
@@ -99,11 +99,15 @@ const socialLinks = [
 }
 
 .footer-logo {
-    width: 72px;
-    height: 72px;
-    object-fit: cover;
-    border-radius: 999px;
-    border: 2px solid rgba(255,255,255,0.2);
+    width: 110px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18);
+    padding: 6px;
+    display: block;
 }
 
 .social-icon {

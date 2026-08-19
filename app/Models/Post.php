@@ -13,13 +13,12 @@ class Post extends Model
      * Categories used throughout the CMS.
      */
     public const CATEGORIES = [
-        'blog',
-        'news',
-        'publication',
-        'event',
-        'resource',
-        'success-story',
-        'training',
+        'News',
+        'Blog',
+        'Research',
+        'Success Story',
+        'Publication',
+        'Training',
     ];
 
     /**

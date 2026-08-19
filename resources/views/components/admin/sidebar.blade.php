@@ -19,37 +19,37 @@
             📊 Dashboard
         </a>
 
-        <a href="#"
+        <a href="/posts"
            class="block px-6 py-4 hover:bg-slate-800 transition">
             📰 Blogs & News
         </a>
 
-        <a href="#"
+        <a href="/admin/resources"
            class="block px-6 py-4 hover:bg-slate-800 transition">
             📚 Resources
         </a>
 
-        <a href="#"
+        <a href="/admin/gallery"
            class="block px-6 py-4 hover:bg-slate-800 transition">
             🖼 Gallery
         </a>
 
-        <a href="#"
+        <a href="/admin/events"
            class="block px-6 py-4 hover:bg-slate-800 transition">
             📅 Events
         </a>
 
-        <a href="#"
+        <a href="/admin/contact-messages"
            class="block px-6 py-4 hover:bg-slate-800 transition">
             📩 Contact Messages
         </a>
 
-        <a href="#"
+        <a href="/admin/users"
            class="block px-6 py-4 hover:bg-slate-800 transition">
             👥 Users
         </a>
 
-        <a href="#"
+        <a href="/admin/settings"
            class="block px-6 py-4 hover:bg-slate-800 transition">
             ⚙ Settings
         </a>

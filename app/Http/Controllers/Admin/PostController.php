@@ -65,14 +65,26 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
+        $categoryValue = $request->input('category');
+        $matchedCategory = collect(Post::categories())
+            ->first(fn ($category) => strtolower($category) === strtolower((string) $categoryValue));
+
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['required', 'string'],
-            'category' => ['required', Rule::in(Post::categories())],
+            'category' => ['required'],
             'status' => ['required', Rule::in(Post::statuses())],
             'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ]);
+
+        if (!$matchedCategory) {
+            return back()->withErrors([
+                'category' => 'The selected category is invalid.',
+            ])->withInput();
+        }
+
+        $validated['category'] = $matchedCategory;
 
         if ($request->hasFile('featured_image')) {
             $validated['featured_image'] = $request->file('featured_image')
@@ -113,14 +125,26 @@ class PostController extends Controller
      */
     public function update(Request $request, Post $post)
     {
+        $categoryValue = $request->input('category');
+        $matchedCategory = collect(Post::categories())
+            ->first(fn ($category) => strtolower($category) === strtolower((string) $categoryValue));
+
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['required', 'string'],
-            'category' => ['required', Rule::in(Post::categories())],
+            'category' => ['required'],
             'status' => ['required', Rule::in(Post::statuses())],
             'featured_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ]);
+
+        if (!$matchedCategory) {
+            return back()->withErrors([
+                'category' => 'The selected category is invalid.',
+            ])->withInput();
+        }
+
+        $validated['category'] = $matchedCategory;
 
         if ($request->hasFile('featured_image')) {
 

@@ -19,11 +19,38 @@ export default {
         };
     },
     methods: {
-        handleSubmit() {
-            alert("Message sent!");
-            this.form.name = "";
-            this.form.email = "";
-            this.form.message = "";
+        async handleSubmit() {
+            const token = document.cookie
+                .split('; ')
+                .find((row) => row.startsWith('XSRF-TOKEN='));
+
+            const csrf = token ? decodeURIComponent(token.split('=')[1]) : '';
+
+            try {
+                const response = await fetch('/contact-message', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrf,
+                        'X-XSRF-TOKEN': csrf,
+                    },
+                    body: JSON.stringify(this.form),
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || 'Unable to send message.');
+                }
+
+                alert(result.message || 'Message sent!');
+                this.form.name = "";
+                this.form.email = "";
+                this.form.message = "";
+            } catch (error) {
+                alert(error.message || 'Something went wrong. Please try again.');
+            }
         },
         showTweet() {
             if (!this.shownOnce) {
